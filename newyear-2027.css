@@ -284,10 +284,10 @@ body {
     font-size: 1.25rem;
     animation: driftSparkle 3.5s infinite ease-in-out;
 }
-.intro-sparkles .s1 { top: 8px; left: 16%; animation-delay: 0s; }
-.intro-sparkles .s2 { top: 10px; right: 16%; animation-delay: 0.9s; }
-.intro-sparkles .s3 { bottom: 8px; left: 18%; animation-delay: 1.8s; }
-.intro-sparkles .s4 { bottom: 8px; right: 18%; animation-delay: 2.5s; }
+.intro-sparkles .s1 { top: 8px; left: 10%; animation-delay: 0s; }
+.intro-sparkles .s2 { top: 10px; right: 10%; animation-delay: 0.9s; }
+.intro-sparkles .s3 { bottom: 42px; left: 8%; animation-delay: 1.8s; }
+.intro-sparkles .s4 { bottom: 42px; right: 8%; animation-delay: 2.5s; }
 
 .intro-title {
     font-family: 'Caveat', cursive;
