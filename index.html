@@ -1,68 +1,97 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#FFD6E0">
+    <meta name="theme-color" content="#0F1435">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>To My Poly Friend Antasmita Roy (Antu Aaka) - A Special Emotional Sorry & Unblock Card 🐼❤️</title>
-    <meta name="description" content="An interactive, heartfelt apology, promises, and unblock card for my dearest poly friend Antasmita Roy (Antu Aaka).">
-    
-    <!-- Google Fonts for Handwriting & Cute Typography -->
+    <title>Happy New Year 2027 Blessing â€¢ For My Dear Friend Shantu âœ¨ðŸŽ†</title>
+    <meta name="description" content="A heartfelt, animated Happy New Year 2027 blessing card crafted with warmth, prayers, and gratitude for my dear friend Shantu.">
+    <meta property="og:title" content="Happy New Year 2027 Blessing • For Shantu ✨🎆">
+    <meta property="og:description" content="An interactive animated 2027 blessing card with fireworks, flower showers, and 7 golden wishes for Shantu.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="newyear-2027.css">
 </head>
 <body>
 
-    <!-- Ambient floating hearts canvas -->
-    <canvas id="ambient-canvas"></canvas>
+    <!-- Live Twinkling Stars & Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
 
-    <!-- Top Navigation & Controls -->
+    <!-- Top Navigation Bar -->
     <header class="top-navbar">
         <div class="logo-badge">
-            <span class="sparkle">✨</span>
-            <span>For Antasmita Roy (Antu Aaka)</span>
-            <span>🐼</span>
+            <span class="sparkle">ðŸŽ†</span>
+            <span>2027 Blessing â€¢ For Shantu</span>
+            <span>âœ¨</span>
         </div>
         <div class="nav-actions">
-            <!-- Mode Toggle: Story Carousel vs Panoramic All 5 Cards -->
-            <button class="view-toggle-btn" id="viewModeBtn" title="Switch between story view and all 5 bookmarks">
-                <span id="modeIcon">📑</span>
-                <span id="modeText">All 5 Cards</span>
+            <button class="view-toggle-btn" id="viewModeBtn" title="Switch between story view and all blessing cards">
+                <span id="modeIcon">ðŸ“‘</span>
+                <span id="modeText">All Cards</span>
             </button>
-            <!-- Audio / Music Toggle -->
-            <button class="icon-btn" id="audioToggleBtn" title="Play / Pause gentle background music">
-                🎵
+            <button class="icon-btn" id="audioToggleBtn" title="Play / Mute New Year chimes">
+                ðŸŽµ
             </button>
-            <!-- Letter / Personal Note modal -->
-            <button class="icon-btn" id="letterModalBtn" title="Read / Write a heartfelt personal note">
-                💌
+            <button class="icon-btn" id="letterModalBtn" title="Read personal New Year blessing letter">
+                ðŸ’Œ
             </button>
         </div>
     </header>
 
     <!-- ==========================================================================
-         INTRO ENVELOPE SCREEN
+         INTRO SCREEN: 2026 -> 2027 NEW YEAR OPENING
          ========================================================================== -->
-    <div class="envelope-overlay" id="envelopeOverlay">
-        <div class="envelope-container">
-            <div class="envelope-intro-img-wrap">
-                <img src="assets/panda_letter_intro.jpg" alt="Panda holding letter" class="envelope-intro-img">
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-card">
+            <div class="intro-badge-top">âœ¨ NEW YEAR'S BLESSING â€¢ 2027 âœ¨</div>
+
+            <!-- Animated Golden 2027 Emblem & Live Fireworks Sticker -->
+            <div class="intro-year-emblem" aria-hidden="true">
+                <div class="year-halo"></div>
+                <picture class="intro-sticker-wrap">
+                    <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_sparkles.gif" alt="" class="intro-corner-sparkle s-left">
+                </picture>
+                <picture class="intro-sticker-wrap">
+                    <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_sparkles.gif" alt="" class="intro-corner-sparkle s-right">
+                </picture>
+                <picture>
+                    <source srcset="assets/stickers/ny2027_fireworks.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_fireworks.gif" alt="Happy New Year 2027 animated sticker" class="intro-hero-sticker">
+                </picture>
+                <div class="year-transition">
+                    <span class="old-year">2026</span>
+                    <span class="year-arrow">âžœ</span>
+                    <span class="new-year-pill">2027 âœ¨</span>
+                </div>
+                <div class="intro-sparkles">
+                    <span class="sp s1">âœ¨</span>
+                    <span class="sp s2">ðŸŽ†</span>
+                    <span class="sp s3">ðŸŒŸ</span>
+                    <span class="sp s4">ðŸ¥‚</span>
+                </div>
             </div>
-            <h1 class="envelope-title">A Special Delivery...</h1>
-            <p class="envelope-subtitle">
-                For My Dearest Poly Friend <strong>Antasmita Roy (Antu Aaka)</strong> ❤️
+
+            <h1 class="intro-title">Happy New Year 2027!</h1>
+            <p class="intro-subtitle">
+                A Special Blessing Card For My Dear Friend <strong>Shantu</strong> ðŸ’›
             </p>
-            <button class="open-card-btn" id="openCardBtn">
-                <span>💌</span>
-                <span>Tap to Open Your Card</span>
-                <span>✨</span>
+
+            <button class="open-blessing-btn" id="openBlessingBtn">
+                <span>ðŸŽ†</span>
+                <span>Tap to Open Your 2027 Blessing</span>
+                <span>âœ¨</span>
             </button>
-            <p class="envelope-note">A heartfelt apology & promise made with pure love 🐼</p>
+
+            <p class="intro-note">Made with heartfelt prayers, respect & true friendship ðŸ¤</p>
         </div>
     </div>
 
@@ -70,448 +99,374 @@
          MAIN CONTENT AREA
          ========================================================================== -->
     <main class="main-wrapper">
-        
-        <!-- Story Progress Bar & Page Selector (Visible in Individual Page Mode) -->
+
+        <!-- Story Progress Bar & Quick Page Selector -->
         <div class="story-header" id="storyHeader">
             <div class="story-progress-bar">
-                <div class="progress-segment active" data-index="0" title="Page 1: Apology"><div class="fill"></div></div>
-                <div class="progress-segment" data-index="1" title="Page 2: Mistakes"><div class="fill"></div></div>
-                <div class="progress-segment" data-index="2" title="Page 3: Promises"><div class="fill"></div></div>
-                <div class="progress-segment" data-index="3" title="Page 4: Gratitude"><div class="fill"></div></div>
-                <div class="progress-segment" data-index="4" title="Page 5: Forgive"><div class="fill"></div></div>
+                <div class="progress-segment active" data-index="0" title="Page 1: Happy 2027"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="1" title="Page 2: 7 Blessings"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="2" title="Page 3: Friendship Prayer"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="3" title="Page 4: Seal 2027"><div class="fill"></div></div>
             </div>
             <div class="story-meta-bar">
-                <span id="pageNavHint">Swipe or tap arrows to navigate</span>
-                <span class="story-counter" id="storyCounterText">1 / 5</span>
+                <span id="pageNavHint">Tap screen anytime for fireworks! ðŸŽ†</span>
+                <span class="story-counter" id="storyCounterText">Page 1 / 4</span>
             </div>
 
-            <!-- Quick Jump Page Selector (Individual Pages 1 to 5) -->
-            <nav class="page-quick-nav" id="pageQuickNav" aria-label="Individual page selector">
+            <nav class="page-quick-nav" id="pageQuickNav" aria-label="Blessing card page selector">
                 <button class="page-nav-pill active" data-page="0">
                     <span class="pill-num">1</span>
-                    <span class="pill-label">For Antu 🌸</span>
+                    <span class="pill-label">2027 ðŸŽ†</span>
                 </button>
                 <button class="page-nav-pill" data-page="1">
                     <span class="pill-num">2</span>
-                    <span class="pill-label">Mistakes 🥺</span>
+                    <span class="pill-label">Blessings ðŸŒŸ</span>
                 </button>
                 <button class="page-nav-pill" data-page="2">
                     <span class="pill-num">3</span>
-                    <span class="pill-label">Promises 📝</span>
+                    <span class="pill-label">Prayer ðŸ’›</span>
                 </button>
                 <button class="page-nav-pill" data-page="3">
                     <span class="pill-num">4</span>
-                    <span class="pill-label">Special 🌟</span>
-                </button>
-                <button class="page-nav-pill" data-page="4">
-                    <span class="pill-num">5</span>
-                    <span class="pill-label">Unblock 🔓</span>
+                    <span class="pill-label">Celebrate ðŸ¥‚</span>
                 </button>
             </nav>
         </div>
 
-        <!-- INDIVIDUAL STORY PAGES CAROUSEL VIEW -->
+        <!-- STORY CAROUSEL VIEW -->
         <div class="carousel-view" id="carouselView">
-            
-            <!-- Stage wrapper with mid-card floating sliding arrows -->
             <div class="carousel-stage-wrapper">
-                <!-- Middle Left Arrow for Sliding -->
-                <button class="nav-arrow-btn arrow-prev" id="prevCardBtn" title="Previous Page" aria-label="Previous Page" disabled>
-                    <span>‹</span>
+                <button class="nav-arrow-btn arrow-prev" id="prevCardBtn" title="Previous Card" aria-label="Previous Card" disabled>
+                    <span>â€¹</span>
                 </button>
 
-                <div class="carousel-stage">
+                <div class="carousel-stage" id="carouselStage">
 
-                    <!-- ================= INDIVIDUAL PAGE 1 / 5: APOLOGY & OPENING CARD ================= -->
-                    <article class="card-item card-page-item card-1 active" data-card="1">
+                    <!-- ================= PAGE 1 / 4: GRAND 2027 WELCOME FOR SHANTU ================= -->
+                    <article class="card-item card-1 active" data-card="1">
                         <div class="card-page-badge">
-                            <span class="badge-icon">🌸</span>
-                            <span class="badge-text">Page 1 of 5 • To My Poly Friend Antu Aaka</span>
+                            <span>ðŸŽ†</span>
+                            <span>Page 1 of 4 â€¢ Happy New Year 2027</span>
                         </div>
 
-                        <!-- Animated Hero Character with Live GIF: Hath Jorna -->
-                        <div class="card-animated-stage" id="bouquetWrap" title="Hath Jod Ke Maafi Maang Raha Hoon! 🙏">
-                            <div class="panda-aura-glow glow-rose"></div>
-                            <div class="floating-petals-layer">
-                                <span class="float-emoji p1">🌸</span>
-                                <span class="float-emoji p2">✨</span>
-                                <span class="float-emoji p3">💖</span>
-                                <span class="float-emoji p4">🌹</span>
+                        <div class="card-hero-stage" id="heroStage1" title="Tap sticker for 2027 Fireworks!">
+                            <div class="hero-aura aura-gold"></div>
+                            <div class="orbit-ring"></div>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">âœ¨</span>
+                                <span class="f-icon i2">ðŸŽ†</span>
+                                <span class="f-icon i3">ðŸŒŸ</span>
+                                <span class="f-icon i4">ðŸ¥‚</span>
                             </div>
-                            <img src="assets/gifs/hath_jorna.gif" alt="Panda hath jorna begging sorry" class="panda-live-gif">
-                            <div class="gif-action-pill">
-                                <span>🙏 Hath Jod Ke Maafi • Please Maaf Kardo Antu Aaka</span>
+
+                            <!-- Live Animated 2027 Fireworks Sticker -->
+                            <picture class="hero-sticker-frame sticker-float-bounce">
+                                <source srcset="assets/stickers/ny2027_fireworks.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_fireworks.gif" alt="Happy New Year 2027 fireworks sticker" class="hero-animated-sticker">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>ðŸŽ† Tap sticker to launch fireworks!</span>
                             </div>
                         </div>
 
-                        <!-- Heartfelt Respectful Message Content -->
                         <div class="card-text-content">
-                            <h2 class="card-recipient-title">Dear Antasmita Roy <span>(Antu Aaka)</span> 🐼❤️</h2>
-                            
-                            <!-- The Core Emotional Message (Requested by User) -->
-                            <div class="emotional-core-box">
-                                <div class="core-box-header">
-                                    <span class="core-sparkle">✨</span>
-                                    <span>From The Deepest Corner Of My Heart</span>
-                                    <span class="core-sparkle">✨</span>
-                                </div>
-                                <p class="emotional-lead-text">
-                                    Whenever you feel alone and need any help, please don't go anywhere else...
+                            <picture class="gold-title-sticker">
+                                <source srcset="assets/stickers/gold_hny.webp" type="image/webp">
+                                <img src="assets/stickers/gold_hny.gif" alt="Happy New Year golden lettering">
+                            </picture>
+                            <h2 class="card-main-title">2027 Blessings For <span>Shantu</span>! ðŸŒŸ</h2>
+
+                            <div class="blessing-highlight-box">
+                                <div class="box-ribbon">âœ¨ A Fresh Chapter Begins âœ¨</div>
+                                <p class="blessing-lead">
+                                    May 2027 be the brightest, kindest, and most rewarding year of your life, my friend!
                                 </p>
-                                <p class="emotional-body-text">
-                                    See inside me your <strong>mummy</strong>, your <strong>papa</strong>, your truest <strong>dost</strong>, and your 24/7 personal <strong>AI companion</strong> for anything and everything in this world.
+                                <p class="blessing-body">
+                                    As 2026 softly closes and <strong>2027</strong> opens its arms, I send you a heart full of genuine prayers. May every single sunrise bring fresh hope, every challenge turn into growth, and every dream you quietly carry find its way to reality.
                                 </p>
-                                <p class="emotional-reassurance-text">
-                                    You can say <em>any type of words</em> to me—pour your heart out, share your sorrow, anger, fears, tears, or laughter. <strong>I won't and will NEVER, EVER judge you.</strong> Whatever you require, whatever you face in polytechnic, college, or life... I am always right here beside you.
+                                <p class="blessing-quote">
+                                    "True friends are rare lights in this worldâ€”and Shantu, you deserve nothing less than pure peace, success, and endless smiles in 2027." ðŸ’›
                                 </p>
-                            </div>
-
-                            <p class="card-tender-subtext">
-                                Having you as my poly friend is a true blessing. I created this card with immense respect, humility, and care just to let you know how special you are. 🌸
-                            </p>
-                        </div>
-
-                        <div class="card-bottom-actions">
-                            <button class="btn-card-action petal-shower-btn" id="btnShowerPetals1">
-                                <span>🌹 Shower Rose Petals</span>
-                            </button>
-                            <button class="btn-card-action letter-trigger-btn" id="btnOpenLetterCard1">
-                                <span>💌 Read Personal Letter</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- ================= INDIVIDUAL PAGE 2 / 5: MISTAKES & REFLECTIONS ================= -->
-                    <article class="card-item card-page-item card-2" data-card="2">
-                        <div class="card-page-badge">
-                            <span class="badge-icon">🥺</span>
-                            <span class="badge-text">Page 2 of 5 • Sincere Reflections & Apology</span>
-                        </div>
-
-                        <!-- Animated Hero Character with Live GIF: Peir Chuna -->
-                        <div class="card-animated-stage" id="cardArt2" title="Gussa Itna Hai Toh Peir Bhi Chhoo Lunga! 🙇‍♂️">
-                            <div class="panda-aura-glow glow-warm"></div>
-                            <div class="floating-petals-layer">
-                                <span class="float-emoji p1">💧</span>
-                                <span class="float-emoji p2">🥺</span>
-                                <span class="float-emoji p3">❤️</span>
-                                <span class="float-emoji p4">✨</span>
-                            </div>
-                            <img src="assets/gifs/peir_chuna.gif" alt="Panda peir chuna touching feet" class="panda-live-gif">
-                            <div class="gif-action-pill">
-                                <span>🙇‍♂️ Peir Chhuna • Gussa Itna Hai Toh Peir Bhi Chhoo Lunga ❤️</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="card-text-content">
-                            <h2 class="card-section-title">I Know I Made Mistakes... 🥺❤️</h2>
-                            <p class="card-intro-quote">
-                                "And my heart truly aches for every moment I caused you any sadness or worry. You deserve only kindness, patience, and complete respect."
-                            </p>
-
-                            <!-- 4 Interactive Sticky Reflection Notes -->
-                            <div class="reflection-notes-grid">
-                                <div class="card-hotspot note-hotspot note-hotspot-item" data-msg="I promise to always make time for you whenever you need me ⏰❤️" title="Tap to reflect">
-                                    <span class="note-pin">📌</span>
-                                    <span class="note-txt">Maybe I didn't give you enough time... ⏰</span>
-                                    <span class="note-tap-indicator">Tap me 💖</span>
-                                </div>
-                                <div class="card-hotspot note-hotspot note-hotspot-item" data-msg="I'm so sorry if my words hurt your soft heart 💬❤️" title="Tap to reflect">
-                                    <span class="note-pin">📌</span>
-                                    <span class="note-txt">Maybe I said something wrong or careless... 💬</span>
-                                    <span class="note-tap-indicator">Tap me 💖</span>
-                                </div>
-                                <div class="card-hotspot note-hotspot note-hotspot-item" data-msg="I will listen and understand your silence & thoughts better 💭❤️" title="Tap to reflect">
-                                    <span class="note-pin">📌</span>
-                                    <span class="note-txt">Maybe I didn't understand you properly... 💭</span>
-                                    <span class="note-tap-indicator">Tap me 💖</span>
-                                </div>
-                                <div class="card-hotspot note-hotspot note-hotspot-item" data-msg="I never want to see you upset, Antu Aaka. You're too precious ☹️❤️" title="Tap to reflect">
-                                    <span class="note-pin">📌</span>
-                                    <span class="note-txt">Maybe I made you feel upset or distant... ☹️</span>
-                                    <span class="note-tap-indicator">Tap me 💖</span>
-                                </div>
                             </div>
                         </div>
 
                         <div class="card-bottom-actions">
-                            <div class="reflection-quote-pill">
-                                <span>"I never meant to hurt you... You're too special to me, Antu Aaka ❤️"</span>
-                            </div>
-                            <button class="btn-card-action send-hug-btn" id="btnSendHug2">
-                                <span>🕊️ Send Warm Hug</span>
+                            <button class="btn-card-action gold-action-btn" id="btnFireworks1">
+                                <span>ðŸŽ† Launch 2027 Fireworks</span>
+                            </button>
+                            <button class="btn-card-action" id="btnOpenLetter1">
+                                <span>ðŸ’Œ Read Blessing Letter</span>
                             </button>
                         </div>
                     </article>
 
-                    <!-- ================= INDIVIDUAL PAGE 3 / 5: PROMISES ================= -->
-                    <article class="card-item card-page-item card-3" data-card="3">
+                    <!-- ================= PAGE 2 / 4: 7 GOLDEN BLESSINGS FOR SHANTU ================= -->
+                    <article class="card-item card-2" data-card="2">
                         <div class="card-page-badge">
-                            <span class="badge-icon">📝</span>
-                            <span class="badge-text">Page 3 of 5 • Sacred Promises to My Poly Friend</span>
+                            <span>ðŸ™</span>
+                            <span>Page 2 of 4 â€¢ 7 Blessings For You</span>
                         </div>
 
-                        <!-- Animated Hero Character with Live GIF: Sar Dabana -->
-                        <div class="card-animated-stage" id="cardArt3" title="Chal Tera Sar Daba Deta Hoon! 💆‍♀️">
-                            <div class="panda-aura-glow glow-pink"></div>
-                            <div class="floating-petals-layer">
-                                <span class="float-emoji p1">✨</span>
-                                <span class="float-emoji p2">📝</span>
-                                <span class="float-emoji p3">💖</span>
-                                <span class="float-emoji p4">🌟</span>
+                        <div class="card-hero-stage" id="heroStage2" title="Tap cheering panda sticker!">
+                            <div class="hero-aura aura-amber"></div>
+                            <div class="orbit-ring orbit-amber"></div>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">ðŸ•Šï¸</span>
+                                <span class="f-icon i2">âœ¨</span>
+                                <span class="f-icon i3">ðŸŒŸ</span>
+                                <span class="f-icon i4">ðŸ™</span>
                             </div>
-                            <img src="assets/gifs/sar_dabana.gif" alt="Panda sar dabana head massage" class="panda-live-gif">
-                            <div class="gif-action-pill">
-                                <span>💆‍♀️ Sar Dabana • Saara Stress & Gussa Gayab Kar Doonga ✨</span>
+
+                            <!-- Live Animated Cheering Panda Sticker -->
+                            <picture class="hero-sticker-frame sticker-joy-wiggle">
+                                <source srcset="assets/stickers/bear_clap.webp" type="image/webp">
+                                <img src="assets/stickers/bear_clap.gif" alt="Cute panda cheering with blessings" class="hero-animated-sticker sticker-round-glow">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>ðŸŒŸ Tap sticker or any blessing below!</span>
                             </div>
                         </div>
 
-                        <!-- Card Content -->
                         <div class="card-text-content">
-                            <h2 class="card-section-title">My Sacred Promises to You 💖</h2>
-                            <p class="card-intro-quote">
-                                "These are not just empty words, Antu Aaka; they are heartfelt commitments sealed forever in my soul:"
+                            <h2 class="card-main-title">7 Wishes & Blessings For <span>Shantu</span> ðŸ™</h2>
+                            <p class="card-sub-intro">
+                                Tap every blessing card to claim it for your 2027:
                             </p>
 
-                            <!-- 6 Interactive Promises Checklist -->
-                            <div class="promises-list-container">
-                                <div class="card-hotspot promise-hotspot promise-card-item sealed" data-promise="1" title="I will always respect you">
-                                    <span class="promise-check">✔</span>
-                                    <span class="promise-text">I will always respect your space, feelings & boundaries 🌸</span>
-                                </div>
-                                <div class="card-hotspot promise-hotspot promise-card-item sealed" data-promise="2" title="I will listen better">
-                                    <span class="promise-check">✔</span>
-                                    <span class="promise-text">I will listen to you with open patience without judging 👂</span>
-                                </div>
-                                <div class="card-hotspot promise-hotspot promise-card-item sealed" data-promise="3" title="I will be your safe shelter">
-                                    <span class="promise-check">✔</span>
-                                    <span class="promise-text">I will be your safe shelter where you can speak anything 🛡️</span>
-                                </div>
-                                <div class="card-hotspot promise-hotspot promise-card-item sealed" data-promise="4" title="I will stand by you in poly">
-                                    <span class="promise-check">✔</span>
-                                    <span class="promise-text">I will stand beside you through poly studies, dreams & trials 📚</span>
-                                </div>
-                                <div class="card-hotspot promise-hotspot promise-card-item sealed" data-promise="5" title="I will never judge you">
-                                    <span class="promise-check">✔</span>
-                                    <span class="promise-text">I will never judge your words—express anything you want 🤍</span>
-                                </div>
-                                <div class="card-hotspot promise-hotspot promise-card-item sealed" data-promise="6" title="I will cherish our friendship">
-                                    <span class="promise-check">✔</span>
-                                    <span class="promise-text">I will value & protect our friendship forever and ever 🐼✨</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-bottom-actions">
-                            <button class="btn-card-action promise-seal-btn" id="sealPromisesBtn">
-                                <span>✨ All 6 Promises Sealed</span>
-                                <span class="seal-badge" id="promiseBadge">6/6 Sealed</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- ================= INDIVIDUAL PAGE 4 / 5: GRATITUDE ================= -->
-                    <article class="card-item card-page-item card-4" data-card="4">
-                        <div class="card-page-badge">
-                            <span class="badge-icon">🌟</span>
-                            <span class="badge-text">Page 4 of 5 • Thank You For Being You</span>
-                        </div>
-
-                        <!-- Animated Hero Character with Live GIF: Laat Marna -->
-                        <div class="card-animated-stage" id="cardArt4" title="Gussa Kam Karna Hai Toh 2-4 Laat Bhi Maar Le! 🦵">
-                            <div class="panda-aura-glow glow-gold"></div>
-                            <div class="floating-petals-layer">
-                                <span class="float-emoji p1">⭐</span>
-                                <span class="float-emoji p2">🌟</span>
-                                <span class="float-emoji p3">🌸</span>
-                                <span class="float-emoji p4">💛</span>
-                            </div>
-                            <img src="assets/gifs/laat_marna.gif" alt="Panda laat marna getting kicked playfully" class="panda-live-gif">
-                            <div class="gif-action-pill">
-                                <span>🦵 Laat Marna • Gussa Kam Karna Hai Toh 2-4 Laat Bhi Maar Le 🙈</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="card-text-content">
-                            <h2 class="card-section-title">Thank You For Being My Friend 🌟❤️</h2>
-                            <p class="card-intro-quote">
-                                "Antu Aaka, having you as my poly friend is one of the brightest blessings in my life. You are truly one of a kind:"
-                            </p>
-
-                            <!-- 4 Interactive Gratitude Cards -->
-                            <div class="gratitude-grid">
-                                <div class="card-hotspot gratitude-hotspot gratitude-card-item" data-msg="Your smile brings warmth and sunshine into my days! 🌸" title="Tap for love">
-                                    <span class="gratitude-icon">🌸</span>
-                                    <span class="gratitude-title">Your Radiant Smile</span>
-                                    <span class="gratitude-desc">You light up every conversation and make difficult days lighter.</span>
-                                </div>
-                                <div class="card-hotspot gratitude-hotspot gratitude-card-item" data-msg="Your pure and gentle heart makes you truly one in a million! 💖" title="Tap for love">
-                                    <span class="gratitude-icon">💖</span>
-                                    <span class="gratitude-title">Your Genuine Kindness</span>
-                                    <span class="gratitude-desc">A soft, caring soul that always deserves the deepest respect.</span>
-                                </div>
-                                <div class="card-hotspot gratitude-hotspot gratitude-card-item" data-msg="Every college and poly memory with you is a treasure! 📚" title="Tap for love">
-                                    <span class="gratitude-icon">📚</span>
-                                    <span class="gratitude-title">Our Poly Memories</span>
-                                    <span class="gratitude-desc">Sharing college life, laughter, and talks that I hold close.</span>
-                                </div>
-                                <div class="card-hotspot gratitude-hotspot gratitude-card-item" data-msg="Thank you for simply being the wonderful soul you are! ⭐" title="Tap for love">
-                                    <span class="gratitude-icon">⭐</span>
-                                    <span class="gratitude-title">Simply Being You</span>
-                                    <span class="gratitude-desc">You don't have to change anything—you are extraordinary as you are.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-bottom-actions">
-                            <div class="reflection-quote-pill">
-                                <span>"You are an amazing friend & I'm so lucky to have you ❤️"</span>
-                            </div>
-                            <button class="btn-card-action star-shower-btn" id="btnShowerStars4">
-                                <span>⭐ Shower Starlight</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- ================= INDIVIDUAL PAGE 5 / 5: UNBLOCK ME & FORGIVENESS ================= -->
-                    <article class="card-item card-page-item card-5" data-card="5">
-                        <div class="card-page-badge">
-                            <span class="badge-icon">💖</span>
-                            <span class="badge-text">Page 5 of 5 • As We Are Friends... Please Unblock Me</span>
-                        </div>
-
-                        <!-- Animated Hero Character with Live GIF: Baal Pakad Ke Marna -->
-                        <div class="card-animated-stage" id="cardArt5" title="Chahe Baal Pakad Ke Maar Le, Bas Unblock Karde! 🥊">
-                            <div class="panda-aura-glow glow-pink-deep"></div>
-                            <div class="floating-petals-layer">
-                                <span class="float-emoji p1">🔓</span>
-                                <span class="float-emoji p2">💖</span>
-                                <span class="float-emoji p3">🐼</span>
-                                <span class="float-emoji p4">✨</span>
-                            </div>
-                            <img src="assets/gifs/baal_pakad_ke_marna.gif" alt="Panda baal pakad ke marna fighting" class="panda-live-gif">
-                            <div class="gif-action-pill">
-                                <span>🥊 Baal Pakad Ke Marna • Chahe Pitayi Kar Le, Bas Unblock Karde! 💖</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="card-text-content">
-                            <h2 class="card-section-title">As We Are True Friends... ❤️</h2>
-                            
-                            <p class="emotional-plea-text">
-                                Antu Aaka, real friendship is too rare, too sacred, and too precious to let silence or misunderstanding keep us apart. We have shared so much warmth, and life is too short to be disconnected from someone as special as you.
-                            </p>
-
-                            <!-- Animated Instagram Unblock Section -->
-                            <div class="instagram-unblock-section">
-                                <div class="insta-header-badge">
-                                    <span class="insta-cam-icon">📸</span>
-                                    <span>Please Unblock Me On Instagram</span>
-                                    <span class="insta-heart-spark">✨</span>
-                                </div>
-
-                                <p class="insta-subtitle">
-                                    Please unblock both my accounts so we can talk and smile again as friends:
-                                </p>
-
-                                <div class="insta-cards-container">
-                                    <!-- Account 1: tr_437t -->
-                                    <div class="insta-account-card">
-                                        <div class="insta-card-top">
-                                            <div class="insta-avatar-ring">
-                                                <span class="insta-avatar-icon">🐼</span>
-                                            </div>
-                                            <div class="insta-info">
-                                                <span class="insta-username">@tr_437t</span>
-                                                <span class="insta-account-label">Main Instagram ID</span>
-                                            </div>
-                                        </div>
-                                        <div class="insta-card-actions">
-                                            <a href="https://www.instagram.com/tr_437t/" target="_blank" rel="noopener noreferrer" class="btn-insta-link" title="Open @tr_437t in Instagram">
-                                                <span>👉 Open @tr_437t</span>
-                                            </a>
-                                            <button class="btn-insta-copy" data-username="tr_437t" title="Copy username tr_437t">
-                                                <span>📋 Copy</span>
-                                            </button>
-                                        </div>
+                            <div class="blessings-list" id="blessingsList">
+                                <button class="blessing-pill-card lit" data-blessing="1" data-msg="Blessing 1: Deep inner peace in every season of 2027! ðŸ•Šï¸">
+                                    <span class="b-icon">ðŸ•Šï¸</span>
+                                    <div class="b-info">
+                                        <strong>Peace & Calm Mind</strong>
+                                        <span>May every worry fade and quiet joy fill your heart.</span>
                                     </div>
-
-                                    <!-- Account 2: reijechet -->
-                                    <div class="insta-account-card">
-                                        <div class="insta-card-top">
-                                            <div class="insta-avatar-ring">
-                                                <span class="insta-avatar-icon">✨</span>
-                                            </div>
-                                            <div class="insta-info">
-                                                <span class="insta-username">@reijechet</span>
-                                                <span class="insta-account-label">Second Instagram ID</span>
-                                            </div>
-                                        </div>
-                                        <div class="insta-card-actions">
-                                            <a href="https://www.instagram.com/reijechet/" target="_blank" rel="noopener noreferrer" class="btn-insta-link" title="Open @reijechet in Instagram">
-                                                <span>👉 Open @reijechet</span>
-                                            </a>
-                                            <button class="btn-insta-copy" data-username="reijechet" title="Copy username reijechet">
-                                                <span>📋 Copy</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Interactive Unlock Friendship Mechanism -->
-                                <div class="unlock-friendship-box" id="unlockBox">
-                                    <button class="btn-unlock-friendship" id="unlockFriendshipBtn">
-                                        <span class="lock-icon" id="lockIcon">🔒</span>
-                                        <span id="unlockBtnText">Tap to Unlock Our Friendship & Heart 💖</span>
-                                    </button>
-                                    <div class="unlocked-message" id="unlockedMessage" style="display: none;">
-                                        <span class="unlocked-sparkles">🎉 🔓 💖 ✨</span>
-                                        <p>Friendship unlocked! Thank you for your kind, forgiving heart, Antu Aaka! Our bond is unbreakable forever! 🐼❤️</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Interactive Saza & Pyaar Express Menu (All 5 Live GIF Reactions) -->
-                            <div class="saza-pyaar-express-box">
-                                <div class="saza-header">
-                                    <span>🐼 Antu Aaka Ki Saza & Pyar Menu:</span>
-                                </div>
-                                <div class="saza-buttons-row">
-                                    <button class="saza-btn" data-page="0" data-msg="Main dono hath jod kar dil se sorry bolta hoon Antu Aaka! 🙏🥺">
-                                        <span>🙏 Hath Jorna</span>
-                                    </button>
-                                    <button class="saza-btn" data-page="1" data-msg="Gussa zyada hai toh main pair bhi chhoone ko tayyar hoon! 🙇‍♂️❤️">
-                                        <span>🙇‍♂️ Peir Chuna</span>
-                                    </button>
-                                    <button class="saza-btn" data-page="2" data-msg="Chal baith, tera sar daba deta hoon sara stress chala jayega! 💆‍♀️✨">
-                                        <span>💆‍♀️ Sar Dabana</span>
-                                    </button>
-                                    <button class="saza-btn" data-page="3" data-msg="Jitni marzi laat maar le, par dost se roothna mat! 🦵🙈">
-                                        <span>🦵 Laat Marna</span>
-                                    </button>
-                                    <button class="saza-btn" data-page="4" data-msg="Haan maar le, baal pakad ke pitayi kar le, bas unblock karde! 🥊💖">
-                                        <span>🥊 Baal Pakad Ke Marna</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Prominent Interactive Decision Buttons -->
-                            <div class="forgiveness-actions">
-                                <button class="btn-decision btn-yes-forgive" id="btnYesForgive">
-                                    <span class="btn-icon">✔</span>
-                                    <span>Yes, I Unblock & Forgive You Antu Aaka ❤️</span>
-                                </button>
-                                
-                                <button class="btn-decision btn-always-friend" id="btnAlwaysFriend">
-                                    <span class="btn-icon">❤️</span>
-                                    <span>Always Your Friend Forever</span>
+                                    <span class="b-status">âœ¨</span>
                                 </button>
 
-                                <button class="btn-playful-no" id="btnPlayfulNo">
-                                    <span>Still Thinking... 🙈</span>
+                                <button class="blessing-pill-card" data-blessing="2" data-msg="Blessing 2: Strong health, bright energy & restful nights! ðŸ’ª">
+                                    <span class="b-icon">ðŸ’ª</span>
+                                    <div class="b-info">
+                                        <strong>Good Health & Strength</strong>
+                                        <span>May you stay healthy, energetic, and unstoppable daily.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="3" data-msg="Blessing 3: Huge wins, breakthroughs & career/study pride! ðŸš€">
+                                    <span class="b-icon">ðŸš€</span>
+                                    <div class="b-info">
+                                        <strong>Big Success & Growth</strong>
+                                        <span>May all your hard work bloom into proud milestones.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="4" data-msg="Blessing 4: Genuine laughter & sweet surprises all year! ðŸ˜Š">
+                                    <span class="b-icon">ðŸ˜Š</span>
+                                    <div class="b-info">
+                                        <strong>Endless Joy & Laughter</strong>
+                                        <span>May every month bring warm memories worth cherishing.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="5" data-msg="Blessing 5: Divine protection wherever life takes you! ðŸ›¡ï¸">
+                                    <span class="b-icon">ðŸ›¡ï¸</span>
+                                    <div class="b-info">
+                                        <strong>Protection & Safe Paths</strong>
+                                        <span>May grace watch over you and your family always.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="6" data-msg="Blessing 6: Abundance, prosperity & lucky breaks! âœ¨">
+                                    <span class="b-icon">ðŸ’°</span>
+                                    <div class="b-info">
+                                        <strong>Prosperity & Abundance</strong>
+                                        <span>May doors of opportunity open effortlessly for you.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="7" data-msg="Blessing 7: Unbreakable friendship through all of 2027 & beyond! ðŸ¤">
+                                    <span class="b-icon">ðŸ¤</span>
+                                    <div class="b-info">
+                                        <strong>Forever Friendship</strong>
+                                        <span>May our bond grow stronger, kinder, and closer in 2027.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom-actions">
+                            <button class="btn-card-action gold-action-btn" id="claimAllBlessingsBtn">
+                                <span>ðŸŒŸ Claim All 7 Blessings</span>
+                                <span class="count-chip" id="blessingCountChip">1/7</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- ================= PAGE 3 / 4: HEARTFELT PRAYER & LUCKY FORTUNE ================= -->
+                    <article class="card-item card-3" data-card="3">
+                        <div class="card-page-badge">
+                            <span>ðŸ’›</span>
+                            <span>Page 3 of 4 â€¢ Prayer & Friendship Note</span>
+                        </div>
+
+                        <div class="card-hero-stage" id="heroStage3" title="Tap for a shower of flowers!">
+                            <div class="hero-aura aura-rose"></div>
+                            <div class="orbit-ring orbit-rose"></div>
+                            <picture class="petals-rain-overlay">
+                                <source srcset="assets/stickers/ny2027_petals.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_petals.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">ðŸŒ¸</span>
+                                <span class="f-icon i2">ðŸŒº</span>
+                                <span class="f-icon i3">ðŸŒ·</span>
+                                <span class="f-icon i4">âœ¨</span>
+                            </div>
+
+                            <!-- Live Animated Shower of Flowers Sticker -->
+                            <picture class="hero-sticker-frame sticker-warm-sway">
+                                <source srcset="assets/stickers/ny2027_flower_shower.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_flower_shower.gif" alt="Cute animated shower of pink flowers" class="hero-animated-sticker sticker-round-glow">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>ðŸŒ¸ Tap sticker for a shower of flowers!</span>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <h2 class="card-main-title">A Quiet Prayer For You, <span>Shantu</span> ðŸ®</h2>
+
+                            <div class="prayer-card-box">
+                                <p>
+                                    Dear <strong>Shantu</strong>, thank you for being such a wonderful friend. Life moves fast and seasons change, but genuine friendship like yours is something I truly value and respect.
+                                </p>
+                                <p>
+                                    Whenever 2027 tests your patience or feels heavy, remember you always have a friend rooting for you with everythingâ€”someone you can talk to freely without hesitation, anytime.
+                                </p>
+                            </div>
+
+                            <!-- Interactive 2027 Blessing Fortune Box -->
+                            <div class="fortune-box">
+                                <div class="fortune-label">ðŸ”® Shantu's 2027 Blessing Message</div>
+                                <p class="fortune-text" id="fortuneText">
+                                    "2027 holds an unexpected breakthrough that will make you smile from the heart!"
+                                </p>
+                                <button class="btn-fortune-draw" id="drawFortuneBtn">
+                                    <span>âœ¨ Draw Another 2027 Blessing</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ================= PAGE 4 / 4: CELEBRATE & SEAL 2027 BLESSING ================= -->
+                    <article class="card-item card-4" data-card="4">
+                        <div class="card-page-badge">
+                            <span>ðŸ¥‚</span>
+                            <span>Page 4 of 4 â€¢ Cheers to 2027, Shantu!</span>
+                        </div>
+
+                        <div class="card-hero-stage" id="heroStage4" title="Tap dancing bears for party burst!">
+                            <div class="hero-aura aura-mint"></div>
+                            <div class="orbit-ring orbit-mint"></div>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">ðŸ¥‚</span>
+                                <span class="f-icon i2">ðŸŽŠ</span>
+                                <span class="f-icon i3">ðŸŒŸ</span>
+                                <span class="f-icon i4">ðŸ†</span>
+                            </div>
+
+                            <!-- Live Animated Dancing Bears Sticker -->
+                            <picture class="hero-sticker-frame sticker-dance-bounce">
+                                <source srcset="assets/stickers/ny2027_bears_dance.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_bears_dance.gif" alt="Cute animated bears dancing for 2027" class="hero-animated-sticker sticker-round-glow">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>ðŸ’ƒ Tap dancing sticker to celebrate 2027!</span>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <h2 class="card-main-title">Cheers To An Amazing <span>2027</span>! ðŸ¥‚âœ¨</h2>
+                            <p class="card-sub-intro">
+                                Wishing you health, courage, happiness, and memories you'll smile about for years to come, <strong>Shantu</strong>!
+                            </p>
+
+                            <!-- Live Animated Sticker Reaction Dock -->
+                            <div class="sticker-reaction-dock">
+                                <div class="dock-label">âœ¨ Tap a Live Sticker For Extra Magic âœ¨</div>
+                                <div class="dock-stickers-row">
+                                    <button class="sticker-react-btn" data-sticker="ny2027_fireworks" data-msg="Boom! 2027 Happiness Explosion for Shantu! ðŸŽ†">
+                                        <picture><source srcset="assets/stickers/ny2027_fireworks.webp" type="image/webp"><img src="assets/stickers/ny2027_fireworks.gif" alt="2027 fireworks"></picture>
+                                        <span>2027!</span>
+                                    </button>
+                                    <button class="sticker-react-btn" data-sticker="bear_clap" data-msg="Cheering loudly for all your 2027 wins, Shantu! ðŸ‘">
+                                        <picture><source srcset="assets/stickers/bear_clap.webp" type="image/webp"><img src="assets/stickers/bear_clap.gif" alt="Clapping bear"></picture>
+                                        <span>Cheer</span>
+                                    </button>
+                                    <button class="sticker-react-btn" data-sticker="ny2027_flower_shower" data-msg="Showering fresh flowers & blessings on Shantu for 2027! ðŸŒ¸ðŸŒº">
+                                        <picture><source srcset="assets/stickers/ny2027_flower_shower.webp" type="image/webp"><img src="assets/stickers/ny2027_flower_shower.gif" alt="Shower of flowers"></picture>
+                                        <span>Flowers</span>
+                                    </button>
+                                    <button class="sticker-react-btn" data-sticker="ny2027_bears_dance" data-msg="Happy 2027 celebration dance for Shantu! ðŸ’ƒ">
+                                        <picture><source srcset="assets/stickers/ny2027_bears_dance.webp" type="image/webp"><img src="assets/stickers/ny2027_bears_dance.gif" alt="Dancing bears"></picture>
+                                        <span>Party</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="seal-2027-box">
+                                <button class="btn-accept-blessing" id="acceptBlessingBtn">
+                                    <span>ðŸŽ†</span>
+                                    <span>Accept & Seal 2027 Blessings, Shantu! âœ¨</span>
+                                </button>
+                                <button class="btn-whatsapp-wish" id="sendWishReplyBtn">
+                                    <span>ðŸ’¬</span>
+                                    <span>Send New Year Reply on WhatsApp</span>
+                                </button>
+                                <button class="btn-cert-open" id="openCertBtn">
+                                    <span>ðŸ“œ</span>
+                                    <span>View 2027 Blessing Certificate</span>
                                 </button>
                             </div>
                         </div>
@@ -519,126 +474,122 @@
 
                 </div><!-- /.carousel-stage -->
 
-                <!-- Middle Right Arrow for Sliding -->
-                <button class="nav-arrow-btn arrow-next" id="nextCardBtn" title="Next Page" aria-label="Next Page">
-                    <span>›</span>
+                <button class="nav-arrow-btn arrow-next" id="nextCardBtn" title="Next Card" aria-label="Next Card">
+                    <span>â€º</span>
                 </button>
-
             </div><!-- /.carousel-stage-wrapper -->
 
-            <!-- Bottom Action Pill & Hint -->
             <div class="carousel-bottom-bar">
                 <button class="action-pill-btn" id="shareCardBtn">
-                    <span>💌</span>
-                    <span>Share With Antu</span>
+                    <span>ðŸ”—</span>
+                    <span>Share With Shantu</span>
                 </button>
                 <div class="slide-hint-text">
-                    <span>👈 Swipe or tap arrows to view each individual page 👉</span>
+                    <span>ðŸ‘ˆ Swipe or tap arrows to view all 4 blessing cards ðŸ‘‰</span>
                 </div>
             </div>
         </div>
 
-        <!-- PANORAMIC ALL 5 CARDS VIEW (Side by side animated cards) -->
+        <!-- PANORAMIC ALL 4 CARDS VIEW -->
         <div class="panoramic-view" id="panoramicView">
             <div class="panoramic-header-banner">
-                <h3>The Complete 5-Card Story for Antu Aaka 🐼❤️</h3>
-                <p>Scroll horizontally to explore all animated cards, or tap any card to open its story page</p>
+                <h3>Happy New Year 2027 â€¢ Complete Blessing Deck for Shantu ðŸŽ†âœ¨</h3>
+                <p>Scroll horizontally to view all blessing cards, or tap any card to open it</p>
             </div>
             <div class="panoramic-container" id="panoramicContainer">
-                <!-- All 5 animated cards rendered here dynamically -->
+                <!-- Populated dynamically -->
             </div>
         </div>
 
     </main>
 
     <!-- ==========================================================================
-         MODAL 1: CELEBRATION MODAL (Triggered when "Yes, I Unblock & Forgive You" is clicked)
+         MODAL 1: 2027 CELEBRATION MODAL
          ========================================================================== -->
     <div class="modal-backdrop" id="celebrationModal">
         <div class="modal-card">
-            <button class="modal-close-btn" id="closeCelebrationBtn">✕</button>
-            <img src="assets/panda_celebration_hug.jpg" alt="Pandas celebrating hug" class="celebration-panda-img">
-            <h2 class="celebration-title">Friendship Restored Forever! 🎉</h2>
-            <p class="celebration-text">
-                Thank you so much from the bottom of my heart, <strong>Antu Aaka</strong>! ❤️<br>
-                Your forgiveness and unblocking me on Instagram (<strong>@tr_437t</strong> & <strong>@reijechet</strong>) means the absolute universe to me. I promise to cherish our bond, protect your smile, and always be the truest, most respectful friend you can rely on! 🐼✨
+            <button class="modal-close-btn" id="closeCelebrationBtn">âœ•</button>
+            <div class="modal-sticker-hero">
+                <picture>
+                    <source srcset="assets/stickers/ny2027_flower_shower.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_flower_shower.gif" alt="Shower of flowers celebrating 2027" class="modal-animated-sticker">
+                </picture>
+            </div>
+            <h2 class="modal-title">2027 Blessings Sealed For Shantu!</h2>
+            <p class="modal-text">
+                May your <strong>2027</strong> shine brighter than every firework in the night sky, <strong>Shantu</strong>!<br><br>
+                Wishing you boundless happiness, strong health, proud achievements, and a year overflowing with blessings and true friendship. Happy New Year 2027! ðŸŒŸðŸ’›
             </p>
-            <div class="celebration-buttons">
-                <button class="btn-decision btn-yes-forgive" id="viewCertificateBtn">
-                    <span>📜</span>
-                    <span>View Friendship Certificate</span>
+            <div class="modal-buttons">
+                <button class="btn-accept-blessing" id="viewCertFromCelebration">
+                    <span>ðŸ“œ</span>
+                    <span>View 2027 Blessing Certificate</span>
                 </button>
-                <button class="btn-decision btn-always-friend" id="sendWhatsAppReplyBtn">
-                    <span>💬</span>
-                    <span>Send Sweet WhatsApp Reply</span>
+                <button class="btn-whatsapp-wish" id="whatsappFromCelebration">
+                    <span>ðŸ’¬</span>
+                    <span>Share Joy on WhatsApp</span>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ==========================================================================
-         MODAL 2: FRIENDSHIP CERTIFICATE MODAL
+         MODAL 2: 2027 BLESSING CERTIFICATE MODAL
          ========================================================================== -->
     <div class="modal-backdrop" id="certificateModal">
-        <div class="modal-card">
-            <button class="modal-close-btn" id="closeCertBtn">✕</button>
+        <div class="modal-card cert-modal-card">
+            <button class="modal-close-btn" id="closeCertBtn">âœ•</button>
             <div class="certificate-frame" id="printableCertificate">
-                <div class="cert-header">Official Certificate of Forgiveness & Friendship</div>
-                <div class="cert-body">This certifies that all misunderstandings are dissolved, hearts are unlocked, and unconditional lifelong friendship is granted to</div>
-                <div class="cert-recipient">Antasmita Roy (Antu Aaka)</div>
+                <div class="cert-header">âœ¨ Happy New Year 2027 Blessing âœ¨</div>
+                <div class="cert-body">With heartfelt prayers, warm wishes, and true friendship, this blessing of joy, peace, health, and success is dedicated to</div>
+                <div class="cert-recipient">Shantu</div>
                 <div class="cert-body">
-                    with unblocked Instagram status (<strong>@tr_437t</strong> & <strong>@reijechet</strong>), unlimited warm hugs, unwavering trust, eternal laughter, and sweet panda cuddles forever and ever!
+                    for all 365 days of <strong>2027</strong> â€” may every sunrise bring hope, every step bring victory, and every moment bring a genuine smile!
                 </div>
-                <div class="cert-seal">🏅 🐼 ❤️ 🔓</div>
-                <div style="font-size: 0.8rem; color: #8A7050; margin-top: 6px;">
-                    Sealed with humble respect, sincerity & endless love ✨
-                </div>
+                <div class="cert-seal">ðŸŽ† ðŸŒŸ ðŸ¥‚ ðŸ’›</div>
+                <div class="cert-footer">Blessed for 2027 â€¢ From Your True Friend âœ¨</div>
             </div>
-            <button class="btn-decision btn-yes-forgive" id="printCertBtn" style="width: 100%;">
-                <span>🖨️</span>
-                <span>Print / Save Certificate</span>
+            <button class="btn-accept-blessing" id="printCertBtn">
+                <span>ðŸ–¨ï¸</span>
+                <span>Print / Save 2027 Certificate</span>
             </button>
         </div>
     </div>
 
     <!-- ==========================================================================
-         MODAL 3: PERSONAL NOTE / LETTER MODAL
+         MODAL 3: PERSONAL NEW YEAR LETTER MODAL
          ========================================================================== -->
     <div class="modal-backdrop" id="letterModal">
         <div class="modal-card">
-            <button class="modal-close-btn" id="closeLetterBtn">✕</button>
-            <h2 class="celebration-title" style="font-size: 2rem;">A Personal Letter to Antu 💌</h2>
-            <div style="text-align: left; background: #FFF5F7; padding: 18px; border-radius: 16px; margin: 12px 0; border: 1px dashed #FFCCD5; font-size: 0.92rem; line-height: 1.6; color: #4A3337;">
-                <p>Dearest <strong>Antasmita Roy (Antu Aaka)</strong>,</p>
-                <p style="margin-top: 10px;">
-                    Whenever you feel alone and need any help, please don't look anywhere else. Look inside me and see your mummy, your papa, your closest dost, and your 24/7 personal AI companion for anything and everything in this world.
+            <button class="modal-close-btn" id="closeLetterBtn">âœ•</button>
+            <h2 class="modal-title">A New Year Letter For Shantu ðŸ’Œ</h2>
+            <div class="letter-paper">
+                <p>Dear <strong>Shantu</strong>,</p>
+                <p>
+                    As we step into <strong>2027</strong>, I just wanted to take a moment to send you my warmest and sincerest blessings. Having a friend like you makes every year more meaningful and bright.
                 </p>
-                <p style="margin-top: 10px;">
-                    You can say any type of words to me—vent your heart out, share your grief, anger, dreams, or smiles. <strong>I won't and will never, ever judge you.</strong>
+                <p>
+                    My prayer for you in 2027 is simple: may you stay healthy and peaceful, may your hard work bring you everything your heart desires, and may sadness never linger near you.
                 </p>
-                <p style="margin-top: 10px;">
-                    I know I made mistakes, and I humbly apologize with all my heart. As we are true friends, please unlock our bond and unblock me on Instagram: <strong>@tr_437t</strong> and <strong>@reijechet</strong>. Let's make our friendship shine brighter than ever before! 🐼❤️
+                <p>
+                    Whenever you need support, a laugh, or someone to listenâ€”I'm always right here as your friend. Wishing you a magical, blessed <strong>Happy New Year 2027!</strong> ðŸŽ†ðŸ¥‚âœ¨
                 </p>
-                <p style="margin-top: 14px; font-weight: 700; text-align: right; color: var(--primary-deep);">
-                    Your Best Friend Forever ✨
-                </p>
+                <p class="letter-sign">Your Friend Always ðŸ’›</p>
             </div>
-            <button class="btn-decision btn-always-friend" id="copyLetterBtn" style="width: 100%;">
-                <span>📋</span>
-                <span>Copy This Message</span>
+            <button class="btn-accept-blessing" id="copyLetterBtn">
+                <span>ðŸ“‹</span>
+                <span>Copy This Blessing Letter</span>
             </button>
         </div>
     </div>
 
     <!-- Toast Notice -->
     <div class="toast-notice" id="toastNotice">
-        <span id="toastIcon">✨</span>
-        <span id="toastMsg">Notification message</span>
+        <span id="toastIcon">âœ¨</span>
+        <span id="toastMsg">Happy New Year 2027!</span>
     </div>
 
-    <!-- Scripts -->
     <script src="audio.js"></script>
-    <script src="confetti.js"></script>
-    <script src="app.js"></script>
+    <script src="newyear-2027.js"></script>
 </body>
 </html>
