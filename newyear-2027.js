@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function launchFirework(x, y, count = 48) {
-        const palette = ['#FFD166', '#FFEAA7', '#FF8FA3', '#72EFDD', '#F79D3D', '#FFFFFF'];
+        const palette = ['#FF4B72', '#D81E5B', '#FF8FA3', '#FB6F92', '#C77DFF', '#FFB703'];
         const primaryColor = palette[Math.floor(Math.random() * palette.length)];
         const secondaryColor = palette[Math.floor(Math.random() * palette.length)];
 
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fallingPetals = [];
 
     function showerFlowers(x = window.innerWidth / 2, y = window.innerHeight * 0.28, count = 42) {
-        const colors = ['#FF8FA3', '#FFB3C6', '#FFC8DD', '#FFD166', '#FFF0F5', '#E0AAFF'];
+        const colors = ['#FF4B72', '#FF8FA3', '#FB6F92', '#FF70A6', '#E0AAFF', '#FFB703'];
         for (let i = 0; i < count; i++) {
             fallingPetals.push({
                 x: x + (Math.random() - 0.5) * 260,
@@ -176,17 +176,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!ctx) return;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        // Draw twinkling stars
+        // Draw twinkling pink sparkles
         for (const s of stars) {
             s.phase += s.speed;
-            const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
-            ctx.fillStyle = `rgba(255, 245, 210, ${alpha.toFixed(2)})`;
+            const alpha = 0.18 + 0.45 * (0.5 + 0.5 * Math.sin(s.phase));
+            ctx.fillStyle = `rgba(255, 75, 114, ${alpha.toFixed(2)})`;
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
             ctx.fill();
         }
 
-        // Draw shooting stars
+        // Draw pink shooting stars
         for (let i = shootingStars.length - 1; i >= 0; i--) {
             const st = shootingStars[i];
             st.x += st.vx;
@@ -199,8 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.save();
             ctx.globalAlpha = st.alpha;
             const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.42);
-            grad.addColorStop(0, '#FFFBE0');
-            grad.addColorStop(1, 'rgba(255, 209, 102, 0)');
+            grad.addColorStop(0, '#FF4B72');
+            grad.addColorStop(1, 'rgba(255, 143, 163, 0)');
             ctx.strokeStyle = grad;
             ctx.lineWidth = 2;
             ctx.beginPath();
