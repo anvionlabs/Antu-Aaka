@@ -3,9 +3,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     let currentCardIndex = 0;
-    const totalCards = 4;
+    const totalCards = 5;
     let isMusicPlaying = false;
     let fortuneIndex = 0;
+    let activePlaceTheme = 'theme-ladakh';
+    let activePlaceIndex = 0;
 
     // Elements
     const introOverlay = document.getElementById('introOverlay');
@@ -26,8 +28,25 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('heroStage1'),
         document.getElementById('heroStage2'),
         document.getElementById('heroStage3'),
-        document.getElementById('heroStage4')
+        document.getElementById('heroStage4'),
+        document.getElementById('heroStage5')
     ];
+    const placeCards = Array.from(document.querySelectorAll('.place-card-item'));
+    const placeVideoIframe = document.getElementById('placeVideoIframe');
+    const placeVideoPoster = document.getElementById('placeVideoPoster');
+    const videoNowPlayingText = document.getElementById('videoNowPlayingText');
+    const openYtVideoLink = document.getElementById('openYtVideoLink');
+    const prevPlaceVideoBtn = document.getElementById('prevPlaceVideoBtn');
+    const nextPlaceVideoBtn = document.getElementById('nextPlaceVideoBtn');
+    const openCinemaModalBtn = document.getElementById('openCinemaModalBtn');
+    const sceneDestinationBadge = document.getElementById('sceneDestinationBadge');
+    const sceneBadgeIcon = document.getElementById('sceneBadgeIcon');
+    const sceneBadgeTitle = document.getElementById('sceneBadgeTitle');
+    const sceneCaption = document.getElementById('sceneCaption');
+    const sceneWeatherLayer = document.getElementById('sceneWeatherLayer');
+    const chosenPlacesText = document.getElementById('chosenPlacesText');
+    const sealTravelBtn = document.getElementById('sealTravelBtn');
+    const sendPlacesWhatsAppBtn = document.getElementById('sendPlacesWhatsAppBtn');
     const btnFireworks1 = document.getElementById('btnFireworks1');
     const btnOpenLetter1 = document.getElementById('btnOpenLetter1');
     const blessingCards = document.querySelectorAll('.blessing-pill-card');
@@ -52,6 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const letterModalBtn = document.getElementById('letterModalBtn');
     const closeLetterBtn = document.getElementById('closeLetterBtn');
     const copyLetterBtn = document.getElementById('copyLetterBtn');
+    const placeVideoModal = document.getElementById('placeVideoModal');
+    const closeVideoModalBtn = document.getElementById('closeVideoModalBtn');
+    const cinemaVideoIframe = document.getElementById('cinemaVideoIframe');
+    const cinemaModalTitle = document.getElementById('cinemaModalTitle');
+    const cinemaModalCaption = document.getElementById('cinemaModalCaption');
+    const cinemaYtLink = document.getElementById('cinemaYtLink');
+    const cinemaPrevBtn = document.getElementById('cinemaPrevBtn');
+    const cinemaNextBtn = document.getElementById('cinemaNextBtn');
 
     const toastNotice = document.getElementById('toastNotice');
     const toastMsg = document.getElementById('toastMsg');
@@ -334,6 +361,13 @@ document.addEventListener('DOMContentLoaded', () => {
             sticker: 'ny2027_bears_dance',
             title: 'Page 4 • Seal 2027 Blessings',
             quote: 'Cheers to 365 blessed days ahead for Shantu in 2027!'
+        },
+        {
+            id: 5,
+            icon: '🏔️',
+            sticker: 'ny2027_sparkles',
+            title: 'Page 5 • Dream Places (Ladakh #1)',
+            quote: 'Ladakh, Kashmir, Sikkim, Manali, Udaipur & dream places waiting for Shantu in 2027!'
         }
     ];
 
@@ -424,6 +458,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentCardIndex === 2) {
             showerFlowers(window.innerWidth / 2, window.innerHeight * 0.25, 45);
         }
+        if (currentCardIndex === 4) {
+            triggerDestinationBurst(activePlaceTheme, window.innerWidth / 2, window.innerHeight * 0.25);
+            activatePlaceByIndex(activePlaceIndex, false);
+        } else if (placeVideoIframe && placeVideoIframe.src !== 'about:blank') {
+            placeVideoIframe.src = 'about:blank';
+        }
     }
 
     prevBtn.addEventListener('click', () => {
@@ -464,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isPanoramic = document.body.classList.toggle('mode-panoramic');
         modeIcon.textContent = isPanoramic ? '📖' : '📑';
         modeText.textContent = isPanoramic ? 'Story View' : 'All Cards';
-        showToast(isPanoramic ? 'Showing all 4 blessing cards 📑' : 'Story card view 📖', '✨');
+        showToast(isPanoramic ? 'Showing all 5 blessing cards 📑' : 'Story card view 📖', '✨');
     });
 
     // ======================================================================
@@ -483,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => img.remove(), 1450);
     }
 
-    const stageStickers = ['ny2027_fireworks', 'bear_clap', 'ny2027_flower_shower', 'ny2027_bears_dance'];
+    const stageStickers = ['ny2027_fireworks', 'bear_clap', 'ny2027_flower_shower', 'ny2027_bears_dance', 'ny2027_sparkles'];
     heroStages.forEach((stage, i) => {
         if (!stage) return;
         stage.addEventListener('click', (e) => {
@@ -500,6 +540,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const cy = rect.top + rect.height / 2;
             if (i === 2) {
                 showerFlowers(cx, cy, 55);
+            } else if (i === 4) {
+                stage.classList.remove('scene-pop');
+                void stage.offsetWidth;
+                stage.classList.add('scene-pop');
+                triggerDestinationBurst(activePlaceTheme, cx, cy);
             } else {
                 launchFirework(cx, cy, 55);
             }
@@ -509,11 +554,251 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Wishing Shantu a sparkling Happy New Year 2027! 🎆',
                 'Cheering for all your blessings & happiness in 2027! 👏',
                 'Showering fresh flowers & pure blessings on Shantu! 🌸🌺',
-                'Celebration time — Happy New Year 2027, Shantu! 💃'
+                'Celebration time — Happy New Year 2027, Shantu! 💃',
+                'May your 2027 adventures begin in Ladakh & shine everywhere! 🏔️✈️'
             ];
             showToast(msgs[i % msgs.length], '✨');
         });
     });
+
+    // ======================================================================
+    // 5B. PAGE 5: 2027 DREAM PLACES INTERACTIVE ANIMATION & SELECTION
+    // ======================================================================
+    const weatherMap = {
+        'theme-ladakh': ['❄️', '✨', '🏔️', '🌸'],
+        'theme-kashmir': ['🌷', '🌸', '❄️', '✨'],
+        'theme-sikkim': ['⛰️', '🌸', '☁️', '✨'],
+        'theme-manali': ['❄️', '🌲', '❄️', '⭐'],
+        'theme-udaipur': ['🌅', '✨', '🏰', '💛'],
+        'theme-goa': ['🌊', '🌴', '☀️', '✨'],
+        'theme-world': ['✈️', '🎈', '🌟', '🌍']
+    };
+
+    function triggerDestinationBurst(theme, x, y) {
+        if (theme === 'theme-kashmir' || theme === 'theme-sikkim') {
+            showerFlowers(x, y, 48);
+        } else if (theme === 'theme-ladakh' || theme === 'theme-manali') {
+            showerFlowers(x, y, 36);
+            launchFirework(x, y - 30, 36);
+        } else {
+            launchFirework(x, y, 52);
+        }
+    }
+
+    function getChosenPlaces() {
+        return Array.from(document.querySelectorAll('.place-card-item.chosen')).map(el => el.dataset.place);
+    }
+
+    function updateChosenPlacesSummary() {
+        if (!chosenPlacesText) return;
+        const chosen = getChosenPlaces();
+        if (chosen.length === 0) {
+            chosenPlacesText.textContent = 'Tap any place above to choose!';
+        } else {
+            chosenPlacesText.textContent = `${chosen.join(', ')} (${chosen.length} ${chosen.length === 1 ? 'place' : 'places'})`;
+        }
+    }
+
+    function getEmbedUrl(videoId, unmuted = false) {
+        const muteParam = unmuted ? '' : '&mute=1';
+        return `https://www.youtube.com/embed/${videoId}?autoplay=1${muteParam}&playsinline=1&rel=0`;
+    }
+
+    function activatePlaceByIndex(index, showToastMsg = true) {
+        if (!placeCards.length) return;
+        const safeIdx = (index + placeCards.length) % placeCards.length;
+        const card = placeCards[safeIdx];
+        activePlaceIndex = safeIdx;
+
+        placeCards.forEach((c, idx) => {
+            c.classList.toggle('active-playing', idx === safeIdx);
+            const watchBtn = c.querySelector('.place-watch-btn');
+            if (watchBtn) watchBtn.textContent = idx === safeIdx ? '▶ Playing' : '▶ Video';
+        });
+
+        const theme = card.dataset.theme || 'theme-ladakh';
+        const placeName = card.dataset.place || 'Ladakh';
+        const icon = card.dataset.icon || '🏔️';
+        const videoId = card.dataset.video || 'ZFLsBXFK3Pc';
+        const videoTitle = card.dataset.videotitle || placeName;
+        const caption = card.dataset.caption || '';
+        activePlaceTheme = theme;
+
+        const heroStage5 = heroStages[4];
+        if (heroStage5) {
+            heroStage5.className = `travel-scene-stage travel-scene-compact ${theme}`;
+            void heroStage5.offsetWidth;
+            heroStage5.classList.add('scene-pop');
+        }
+        if (sceneBadgeIcon) sceneBadgeIcon.textContent = icon;
+        if (sceneBadgeTitle) {
+            sceneBadgeTitle.textContent = placeName === 'Ladakh'
+                ? `#1 Top Dream: ${placeName} ✨`
+                : `Dream Place: ${placeName} ✨`;
+        }
+        if (sceneCaption && caption) sceneCaption.textContent = caption;
+        if (sceneWeatherLayer) {
+            const drops = weatherMap[theme] || weatherMap['theme-ladakh'];
+            const els = sceneWeatherLayer.querySelectorAll('.w-drop');
+            els.forEach((el, idx) => {
+                if (drops[idx]) el.textContent = drops[idx];
+            });
+        }
+
+        if (placeVideoPoster) placeVideoPoster.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+        if (videoNowPlayingText) videoNowPlayingText.textContent = `Real 4K View: ${videoTitle} ${icon}`;
+        if (openYtVideoLink) openYtVideoLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+
+        if (placeVideoIframe) {
+            const nextSrc = getEmbedUrl(videoId, false);
+            if (!placeVideoIframe.src || !placeVideoIframe.src.includes(videoId)) {
+                placeVideoIframe.src = nextSrc;
+            }
+        }
+
+        if (placeVideoModal && placeVideoModal.classList.contains('show')) {
+            updateCinemaModalContent(card);
+        }
+
+        if (showToastMsg) {
+            const rect = card.getBoundingClientRect();
+            triggerDestinationBurst(theme, rect.left + rect.width / 2, rect.top);
+            if (window.cuteAudio) window.cuteAudio.playCheckPop();
+            showToast(card.dataset.msg || `Playing real 4K view of ${placeName}! 🎥`, icon);
+        }
+    }
+
+    function updateCinemaModalContent(card) {
+        if (!card) return;
+        const placeName = card.dataset.place || 'Ladakh';
+        const icon = card.dataset.icon || '🏔️';
+        const videoId = card.dataset.video || 'ZFLsBXFK3Pc';
+        const videoTitle = card.dataset.videotitle || placeName;
+        const caption = card.dataset.caption || '';
+
+        if (cinemaModalTitle) cinemaModalTitle.textContent = `${icon} ${videoTitle}`;
+        if (cinemaModalCaption) cinemaModalCaption.textContent = caption;
+        if (cinemaYtLink) cinemaYtLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+        if (cinemaVideoIframe) cinemaVideoIframe.src = getEmbedUrl(videoId, true);
+    }
+
+    function openCinemaModal() {
+        const card = placeCards[activePlaceIndex];
+        if (!card || !placeVideoModal) return;
+        triggerHaptic(20);
+        if (placeVideoIframe) placeVideoIframe.src = 'about:blank';
+        updateCinemaModalContent(card);
+        placeVideoModal.classList.add('show');
+    }
+
+    function closeCinemaModal() {
+        if (!placeVideoModal) return;
+        placeVideoModal.classList.remove('show');
+        if (cinemaVideoIframe) cinemaVideoIframe.src = 'about:blank';
+        if (currentCardIndex === 4) {
+            activatePlaceByIndex(activePlaceIndex, false);
+        }
+    }
+
+    placeCards.forEach((card, idx) => {
+        const statusBtn = card.querySelector('.place-status');
+        const watchBtn = card.querySelector('.place-watch-btn');
+
+        if (statusBtn) {
+            statusBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                triggerHaptic([16, 20]);
+                card.classList.toggle('chosen');
+                const isChosen = card.classList.contains('chosen');
+                statusBtn.textContent = isChosen ? 'Chosen ✓' : 'Choose';
+                updateChosenPlacesSummary();
+                if (window.cuteAudio) window.cuteAudio.playCheckPop();
+                if (isChosen) {
+                    activatePlaceByIndex(idx, true);
+                } else {
+                    showToast(`Removed ${card.dataset.place} from chosen list`, '✈️');
+                }
+            });
+        }
+
+        if (watchBtn) {
+            watchBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                triggerHaptic(18);
+                if (!card.classList.contains('chosen')) {
+                    card.classList.add('chosen');
+                    if (statusBtn) statusBtn.textContent = 'Chosen ✓';
+                    updateChosenPlacesSummary();
+                }
+                activatePlaceByIndex(idx, true);
+            });
+        }
+
+        card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerHaptic([20, 30]);
+            if (!card.classList.contains('chosen')) {
+                card.classList.add('chosen');
+                if (statusBtn) statusBtn.textContent = 'Chosen ✓';
+                updateChosenPlacesSummary();
+            }
+            activatePlaceByIndex(idx, true);
+        });
+    });
+
+    if (prevPlaceVideoBtn) {
+        prevPlaceVideoBtn.addEventListener('click', () => {
+            triggerHaptic(14);
+            activatePlaceByIndex(activePlaceIndex - 1, true);
+        });
+    }
+    if (nextPlaceVideoBtn) {
+        nextPlaceVideoBtn.addEventListener('click', () => {
+            triggerHaptic(14);
+            activatePlaceByIndex(activePlaceIndex + 1, true);
+        });
+    }
+    if (openCinemaModalBtn) openCinemaModalBtn.addEventListener('click', openCinemaModal);
+    if (closeVideoModalBtn) closeVideoModalBtn.addEventListener('click', closeCinemaModal);
+    if (cinemaPrevBtn) {
+        cinemaPrevBtn.addEventListener('click', () => {
+            triggerHaptic(14);
+            activatePlaceByIndex(activePlaceIndex - 1, false);
+        });
+    }
+    if (cinemaNextBtn) {
+        cinemaNextBtn.addEventListener('click', () => {
+            triggerHaptic(14);
+            activatePlaceByIndex(activePlaceIndex + 1, false);
+        });
+    }
+
+    if (sealTravelBtn) {
+        sealTravelBtn.addEventListener('click', () => {
+            triggerHaptic([35, 50, 35]);
+            const chosen = getChosenPlaces();
+            celebrateFireworks();
+            showerFlowers(window.innerWidth / 2, window.innerHeight * 0.3, 55);
+            if (window.cuteAudio) window.cuteAudio.playCelebrationFanfare();
+            if (chosen.length > 0) {
+                showToast(`2027 Travel Wish Sealed: ${chosen.join(', ')}! ✈️✨`, '🏔️');
+            } else {
+                showToast('Tap your favorite dream places like Ladakh above first! 🏔️', '✈️');
+            }
+        });
+    }
+
+    if (sendPlacesWhatsAppBtn) {
+        sendPlacesWhatsAppBtn.addEventListener('click', () => {
+            triggerHaptic(15);
+            const chosen = getChosenPlaces();
+            const placesListText = chosen.length > 0 ? chosen.join(', ') : 'Ladakh';
+            const text = encodeURIComponent(
+                `Hey! For 2027, these are the beautiful places I chose to visit: ${placesListText}! Thank you for the lovely New Year card! ✈️🏔️🌸✨`
+            );
+            window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+        });
+    }
 
     const stickerReactBtns = document.querySelectorAll('.sticker-react-btn');
     stickerReactBtns.forEach(btn => {
@@ -679,6 +964,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target === modal) modal.classList.remove('show');
         });
     });
+
+    if (placeVideoModal) {
+        placeVideoModal.addEventListener('click', (e) => {
+            if (e.target === placeVideoModal) closeCinemaModal();
+        });
+    }
 
     if (shareCardBtn) {
         shareCardBtn.addEventListener('click', () => {

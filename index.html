@@ -105,12 +105,13 @@
             <div class="story-progress-bar">
                 <div class="progress-segment active" data-index="0" title="Page 1: Happy 2027"><div class="fill"></div></div>
                 <div class="progress-segment" data-index="1" title="Page 2: 7 Blessings"><div class="fill"></div></div>
-                <div class="progress-segment" data-index="2" title="Page 3: Friendship Prayer"><div class="fill"></div></div>
-                <div class="progress-segment" data-index="3" title="Page 4: Seal 2027"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="2" title="Page 3: Flower Shower"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="3" title="Page 4: Celebrate 2027"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="4" title="Page 5: Dream Places"><div class="fill"></div></div>
             </div>
             <div class="story-meta-bar">
                 <span id="pageNavHint">Tap screen anytime for fireworks! 🎆</span>
-                <span class="story-counter" id="storyCounterText">Page 1 / 4</span>
+                <span class="story-counter" id="storyCounterText">Page 1 / 5</span>
             </div>
 
             <nav class="page-quick-nav" id="pageQuickNav" aria-label="Blessing card page selector">
@@ -120,15 +121,19 @@
                 </button>
                 <button class="page-nav-pill" data-page="1">
                     <span class="pill-num">2</span>
-                    <span class="pill-label">Blessings 🌟</span>
+                    <span class="pill-label">Bless 💛</span>
                 </button>
                 <button class="page-nav-pill" data-page="2">
                     <span class="pill-num">3</span>
-                    <span class="pill-label">Prayer 💛</span>
+                    <span class="pill-label">Flowers 🌸</span>
                 </button>
                 <button class="page-nav-pill" data-page="3">
                     <span class="pill-num">4</span>
-                    <span class="pill-label">Celebrate 🥂</span>
+                    <span class="pill-label">Cheers 🥂</span>
+                </button>
+                <button class="page-nav-pill" data-page="4">
+                    <span class="pill-num">5</span>
+                    <span class="pill-label">Places 🏔️</span>
                 </button>
             </nav>
         </div>
@@ -146,7 +151,7 @@
                     <article class="card-item card-1 active" data-card="1">
                         <div class="card-page-badge">
                             <span>🎆</span>
-                            <span>Page 1 of 4 • Happy New Year 2027</span>
+                            <span>Page 1 of 5 • Happy New Year 2027</span>
                         </div>
 
                         <div class="card-hero-stage" id="heroStage1" title="Tap sticker for 2027 Fireworks!">
@@ -213,7 +218,7 @@
                     <article class="card-item card-2" data-card="2">
                         <div class="card-page-badge">
                             <span>🙏</span>
-                            <span>Page 2 of 4 • 7 Blessings For You</span>
+                            <span>Page 2 of 5 • 7 Blessings For You</span>
                         </div>
 
                         <div class="card-hero-stage" id="heroStage2" title="Tap cheering panda sticker!">
@@ -329,7 +334,7 @@
                     <article class="card-item card-3" data-card="3">
                         <div class="card-page-badge">
                             <span>💛</span>
-                            <span>Page 3 of 4 • Prayer & Friendship Note</span>
+                            <span>Page 3 of 5 • Prayer & Flower Shower</span>
                         </div>
 
                         <div class="card-hero-stage" id="heroStage3" title="Tap for a shower of flowers!">
@@ -394,7 +399,7 @@
                     <article class="card-item card-4" data-card="4">
                         <div class="card-page-badge">
                             <span>🥂</span>
-                            <span>Page 4 of 4 • Cheers to 2027, Shantu!</span>
+                            <span>Page 4 of 5 • Cheers to 2027, Shantu!</span>
                         </div>
 
                         <div class="card-hero-stage" id="heroStage4" title="Tap dancing bears for party burst!">
@@ -472,6 +477,191 @@
                         </div>
                     </article>
 
+                    <!-- ================= PAGE 5 / 5: 2027 DREAM PLACES (LADAKH ON TOP!) ================= -->
+                    <article class="card-item card-5" data-card="5">
+                        <div class="card-page-badge">
+                            <span>✈️</span>
+                            <span>Page 5 of 5 • Beautiful Places To Visit in 2027</span>
+                        </div>
+
+                        <!-- Dynamic Live Animated Destination Banner -->
+                        <div class="travel-scene-stage travel-scene-compact theme-ladakh" id="heroStage5" title="Tap scene for travel magic!">
+                            <div class="scene-sky">
+                                <span class="scene-sun"></span>
+                                <span class="scene-cloud c1">☁️</span>
+                                <span class="scene-cloud c2">☁️</span>
+                                <span class="scene-plane">✈️</span>
+                            </div>
+
+                            <!-- Animated Layered SVG Scenery -->
+                            <svg class="scene-svg" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="peak-back" d="M0 95 L55 32 L110 78 L175 18 L245 72 L295 36 L320 65 L320 130 L0 130 Z"/>
+                                <path class="peak-snow" d="M175 18 L153 44 L167 40 L175 50 L185 39 L197 45 Z M55 32 L40 52 L50 49 L57 56 L66 49 Z"/>
+                                <path class="peak-front" d="M0 105 Q80 76 165 98 T320 92 L320 130 L0 130 Z"/>
+                                <path class="water-layer" d="M0 106 Q80 101 160 106 T320 106 L320 130 L0 130 Z"/>
+                            </svg>
+
+                            <div class="scene-weather-layer" id="sceneWeatherLayer">
+                                <span class="w-drop d1">❄️</span>
+                                <span class="w-drop d2">✨</span>
+                                <span class="w-drop d3">❄️</span>
+                                <span class="w-drop d4">🌸</span>
+                            </div>
+
+                            <div class="scene-overlay-badge" id="sceneDestinationBadge">
+                                <span class="scene-badge-icon" id="sceneBadgeIcon">🏔️</span>
+                                <span id="sceneBadgeTitle">#1 Top Dream: Ladakh ✨</span>
+                            </div>
+                        </div>
+
+                        <!-- REAL WORLD 4K PLACE VIDEO PLAYER -->
+                        <div class="real-video-showcase" id="realVideoShowcase">
+                            <div class="video-now-playing-bar">
+                                <span class="live-dot"></span>
+                                <span id="videoNowPlayingText">Real 4K View: The Beauty of Ladakh 🏔️</span>
+                            </div>
+                            <div class="video-frame-box" id="placeVideoBox">
+                                <img src="https://i.ytimg.com/vi/ZFLsBXFK3Pc/hqdefault.jpg" alt="Scenic destination preview" class="video-poster-bg" id="placeVideoPoster">
+                                <iframe
+                                    id="placeVideoIframe"
+                                    class="place-video-iframe"
+                                    src="about:blank"
+                                    title="Real scenic video of destination"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="scene-caption" id="sceneCaption">
+                                Crystal-blue Pangong Lake, snow-kissed passes & starry Himalayan nights await you!
+                            </p>
+                            <div class="video-controls-bar">
+                                <button class="v-ctrl-btn" id="prevPlaceVideoBtn" title="Previous place video">⏮ Prev</button>
+                                <button class="v-ctrl-btn v-cinema-btn" id="openCinemaModalBtn" title="Open large video player">📺 Big View</button>
+                                <a href="https://www.youtube.com/watch?v=ZFLsBXFK3Pc" target="_blank" rel="noopener noreferrer" class="v-ctrl-btn v-yt-link" id="openYtVideoLink" title="Open on YouTube">▶ YouTube</a>
+                                <button class="v-ctrl-btn" id="nextPlaceVideoBtn" title="Next place video">Next ⏭</button>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <h2 class="card-main-title">2027 Travel Wishes For <span>Shantu</span> 🌍✨</h2>
+                            <p class="card-sub-intro">
+                                Tap any place below to watch its <strong>real 4K video</strong> & choose your 2027 dream trips!
+                            </p>
+
+                            <!-- Interactive Dream Places List (Ladakh on Top!) -->
+                            <div class="places-list" id="placesList">
+                                <!-- #1 TOP PLACE: LADAKH -->
+                                <div class="place-card-item top-pick chosen active-playing" role="button" tabindex="0" data-index="0" data-place="Ladakh" data-theme="theme-ladakh" data-icon="🏔️" data-video="ZFLsBXFK3Pc" data-videotitle="The Beauty of LADAKH in 4K" data-caption="Crystal-blue Pangong Lake, snow-kissed passes & starry Himalayan nights await you!" data-msg="Playing real 4K view of Ladakh! Pangong Lake & snow peaks await Shantu! 🏔️✨">
+                                    <span class="place-rank-crown">👑 #1</span>
+                                    <span class="place-emoji">🏔️</span>
+                                    <div class="place-info">
+                                        <strong>Ladakh <span class="top-tag">Top Dream</span></strong>
+                                        <span>Pangong Lake, Nubra Valley & endless Himalayan magic.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Chosen ✓</button>
+                                    </div>
+                                </div>
+
+                                <!-- #2 KASHMIR -->
+                                <div class="place-card-item" role="button" tabindex="0" data-index="1" data-place="Kashmir" data-theme="theme-kashmir" data-icon="🌷" data-video="s5v-sQOpHCw" data-videotitle="Kashmir Dal Lake & Mountains in 4K" data-caption="Shikara rides on serene Dal Lake & blooming pink tulip gardens in Gulmarg!" data-msg="Playing real 4K view of Kashmir Dal Lake & majestic valleys! 🌷🚤">
+                                    <span class="place-emoji">🌷</span>
+                                    <div class="place-info">
+                                        <strong>Kashmir (Gulmarg & Dal Lake)</strong>
+                                        <span>Snowy valleys, shikara boat rides & tulip gardens.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Choose</button>
+                                    </div>
+                                </div>
+
+                                <!-- #3 SIKKIM & DARJEELING -->
+                                <div class="place-card-item" role="button" tabindex="0" data-index="2" data-place="Sikkim & Darjeeling" data-theme="theme-sikkim" data-icon="⛰️" data-video="qcvPbgiEvfI" data-videotitle="Sikkim & Gangtok Himalayan Drone 4K" data-caption="Misty tea gardens, Kanchenjunga sunrise & peaceful cloud-kissed trails!" data-msg="Playing real 4K view of Sikkim & Gangtok mountains! ⛰️🌸">
+                                    <span class="place-emoji">⛰️</span>
+                                    <div class="place-info">
+                                        <strong>Sikkim & Darjeeling</strong>
+                                        <span>Misty mountain sunrises, Tsomgo Lake & tea hills.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Choose</button>
+                                    </div>
+                                </div>
+
+                                <!-- #4 MANALI & SPITI -->
+                                <div class="place-card-item" role="button" tabindex="0" data-index="3" data-place="Manali & Spiti Valley" data-theme="theme-manali" data-icon="❄️" data-video="pR9Qx3Rt2Ds" data-videotitle="Spiti Valley & Manali Cinematic 4K" data-caption="Crisp pine forests, falling snowflakes & scenic Himalayan winding roads!" data-msg="Playing real 4K view of Manali & Spiti Valley! ❄️🌲">
+                                    <span class="place-emoji">❄️</span>
+                                    <div class="place-info">
+                                        <strong>Manali & Spiti Valley</strong>
+                                        <span>Snowy pine forests, Rohtang views & starlit skies.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Choose</button>
+                                    </div>
+                                </div>
+
+                                <!-- #5 UDAIPUR -->
+                                <div class="place-card-item" role="button" tabindex="0" data-index="4" data-place="Udaipur" data-theme="theme-udaipur" data-icon="🏰" data-video="RE8PY2nWiy4" data-videotitle="Udaipur Lake Pichola & Palaces 4K" data-caption="Golden royal palaces glowing over shimmering Lake Pichola at sunset!" data-msg="Playing real 4K view of Udaipur City of Lakes! 🏰🌅">
+                                    <span class="place-emoji">🏰</span>
+                                    <div class="place-info">
+                                        <strong>Udaipur (City of Lakes)</strong>
+                                        <span>Fairytale palaces, golden sunsets & royal charm.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Choose</button>
+                                    </div>
+                                </div>
+
+                                <!-- #6 GOA & ANDAMAN -->
+                                <div class="place-card-item" role="button" tabindex="0" data-index="5" data-place="Goa & Andaman Beaches" data-theme="theme-goa" data-icon="🌊" data-video="rLt3MtvHkJc" data-videotitle="Goa & Tropical Beaches 4K Drone" data-caption="Turquoise ocean waves, breezy coconut palms & peaceful golden beaches!" data-msg="Playing real 4K view of Goa & tropical beaches! 🌊🌴">
+                                    <span class="place-emoji">🌊</span>
+                                    <div class="place-info">
+                                        <strong>Goa & Andaman Beaches</strong>
+                                        <span>Turquoise waves, sunset walks & carefree ocean breeze.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Choose</button>
+                                    </div>
+                                </div>
+
+                                <!-- #7 SWITZERLAND / BALI -->
+                                <div class="place-card-item" role="button" tabindex="0" data-index="6" data-place="Switzerland & Bali" data-theme="theme-world" data-icon="🌍" data-video="_XOGC_dv1f0" data-videotitle="Swiss Alps & Dream World Tour 4K" data-caption="Soaring above fairytale Alps & tropical island sunsets on a dream world trip!" data-msg="Playing real 4K view of the Swiss Alps & Dream Abroad! 🌍✈️">
+                                    <span class="place-emoji">🌍</span>
+                                    <div class="place-info">
+                                        <strong>Switzerland & Bali (Dream Abroad)</strong>
+                                        <span>Fairytale alpine lakes, waterfalls & dream adventures.</span>
+                                    </div>
+                                    <div class="place-actions-col">
+                                        <button type="button" class="place-watch-btn" title="Watch real video">▶ Video</button>
+                                        <button type="button" class="place-status" title="Toggle chosen">Choose</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Chosen Summary & Actions -->
+                            <div class="chosen-places-summary" id="chosenSummaryPill">
+                                <span>✈️ Chosen for 2027: <strong id="chosenPlacesText">Ladakh (1 place)</strong></span>
+                            </div>
+
+                            <div class="seal-2027-box">
+                                <button class="btn-accept-blessing" id="sealTravelBtn">
+                                    <span>✈️</span>
+                                    <span>Celebrate My Chosen 2027 Places! ✨</span>
+                                </button>
+                                <button class="btn-whatsapp-wish" id="sendPlacesWhatsAppBtn">
+                                    <span>💬</span>
+                                    <span>Send My Chosen Places on WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
                 </div><!-- /.carousel-stage -->
 
                 <button class="nav-arrow-btn arrow-next" id="nextCardBtn" title="Next Card" aria-label="Next Card">
@@ -485,16 +675,16 @@
                     <span>Share With Shantu</span>
                 </button>
                 <div class="slide-hint-text">
-                    <span>👈 Swipe or tap arrows to view all 4 blessing cards 👉</span>
+                    <span>👈 Swipe or tap arrows to view all 5 blessing cards 👉</span>
                 </div>
             </div>
         </div>
 
-        <!-- PANORAMIC ALL 4 CARDS VIEW -->
+        <!-- PANORAMIC ALL 5 CARDS VIEW -->
         <div class="panoramic-view" id="panoramicView">
             <div class="panoramic-header-banner">
                 <h3>Happy New Year 2027 • Complete Blessing Deck for Shantu 🎆✨</h3>
-                <p>Scroll horizontally to view all blessing cards, or tap any card to open it</p>
+                <p>Scroll horizontally to view all 5 cards, or tap any card to open it</p>
             </div>
             <div class="panoramic-container" id="panoramicContainer">
                 <!-- Populated dynamically -->
@@ -580,6 +770,32 @@
                 <span>📋</span>
                 <span>Copy This Blessing Letter</span>
             </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 4: REAL-WORLD PLACE CINEMA VIDEO MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="placeVideoModal">
+        <div class="modal-card cinema-modal-card">
+            <button class="modal-close-btn" id="closeVideoModalBtn">✕</button>
+            <h2 class="modal-title" id="cinemaModalTitle">🏔️ Ladakh in Real 4K</h2>
+            <div class="cinema-video-box">
+                <iframe
+                    id="cinemaVideoIframe"
+                    src="about:blank"
+                    title="Fullscreen destination travel video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <p class="cinema-caption" id="cinemaModalCaption">Crystal-blue Pangong Lake, snow-kissed passes & starry Himalayan nights await you!</p>
+            <div class="video-controls-bar" style="margin-top: 10px;">
+                <button class="v-ctrl-btn" id="cinemaPrevBtn">⏮ Prev Place</button>
+                <a href="https://www.youtube.com/watch?v=ZFLsBXFK3Pc" target="_blank" rel="noopener noreferrer" class="v-ctrl-btn v-yt-link" id="cinemaYtLink">▶ Open YouTube</a>
+                <button class="v-ctrl-btn" id="cinemaNextBtn">Next Place ⏭</button>
+            </div>
         </div>
     </div>
 

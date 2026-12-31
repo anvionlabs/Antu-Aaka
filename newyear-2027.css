@@ -409,7 +409,7 @@ body {
 
 .page-quick-nav {
     display: flex;
-    gap: 5px;
+    gap: 4px;
     width: 100%;
     justify-content: space-between;
 }
@@ -420,8 +420,8 @@ body {
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid rgba(255, 107, 139, 0.35);
     border-radius: 20px;
-    padding: 5px 4px;
-    font-size: clamp(0.64rem, 1.9vw, 0.76rem);
+    padding: 5px 3px;
+    font-size: clamp(0.6rem, 1.8vw, 0.72rem);
     font-weight: 600;
     color: var(--text-soft);
     cursor: pointer;
@@ -433,7 +433,7 @@ body {
     white-space: nowrap;
 }
 
-@media (max-width: 390px) {
+@media (max-width: 440px) {
     .page-nav-pill .pill-num {
         display: none;
     }
@@ -1561,6 +1561,538 @@ body.mode-panoramic .panoramic-view {
     0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); }
     30% { opacity: 1; transform: translate(-50%, -95px) scale(1.25) rotate(8deg); }
     100% { opacity: 0; transform: translate(-50%, -195px) scale(0.8) rotate(-12deg); }
+}
+
+/* ==========================================================================
+   PAGE 5: ANIMATED 2027 DREAM PLACES (LADAKH ON TOP + DYNAMIC SCENES)
+   ========================================================================== */
+.travel-scene-stage {
+    position: relative;
+    width: 100%;
+    height: 168px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 107, 139, 0.45);
+    box-shadow: 0 10px 24px rgba(255, 75, 114, 0.16);
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, #9AD6FF 0%, #D9F1FF 60%, #FFF2F7 100%);
+    transition: background 0.55s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.travel-scene-stage.scene-pop {
+    animation: stickerPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Dynamic Scenery Themes for Whatever Place She Chooses */
+.travel-scene-stage.theme-ladakh {
+    background: linear-gradient(180deg, #62B6CB 0%, #BEE9E8 58%, #FFF0F5 100%);
+}
+.travel-scene-stage.theme-kashmir {
+    background: linear-gradient(180deg, #FFB3C6 0%, #FFE5EC 58%, #FFF9FB 100%);
+}
+.travel-scene-stage.theme-sikkim {
+    background: linear-gradient(180deg, #A2D2FF 0%, #FFCFD2 62%, #FFF7FA 100%);
+}
+.travel-scene-stage.theme-manali {
+    background: linear-gradient(180deg, #89C2D9 0%, #E0FBFC 60%, #FFFFFF 100%);
+}
+.travel-scene-stage.theme-udaipur {
+    background: linear-gradient(180deg, #FF9F68 0%, #FFD6A5 55%, #FFF1E6 100%);
+}
+.travel-scene-stage.theme-goa {
+    background: linear-gradient(180deg, #4CC9F0 0%, #ADE8F4 58%, #FFF3B0 100%);
+}
+.travel-scene-stage.theme-world {
+    background: linear-gradient(180deg, #FF70A6 0%, #FF9770 48%, #FFD670 100%);
+}
+
+.scene-sky {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.scene-sun {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF8D6 0%, #FFD166 70%, rgba(255, 209, 102, 0) 100%);
+    box-shadow: 0 0 22px rgba(255, 209, 102, 0.85);
+    animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.scene-cloud {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.85;
+    animation: cloudDrift 12s linear infinite;
+}
+.scene-cloud.c1 { top: 14px; left: -10%; animation-duration: 14s; }
+.scene-cloud.c2 { top: 34px; left: -20%; animation-duration: 18s; animation-delay: 5s; font-size: 1.15rem; }
+
+.scene-plane {
+    position: absolute;
+    top: 22px;
+    left: -15%;
+    font-size: 1.25rem;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+    animation: planeGlide 8.5s ease-in-out infinite;
+}
+
+.scene-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.peak-back { fill: rgba(93, 138, 168, 0.65); transition: fill 0.5s ease; }
+.peak-snow { fill: rgba(255, 255, 255, 0.92); transition: fill 0.5s ease; }
+.peak-front { fill: rgba(65, 114, 148, 0.72); transition: fill 0.5s ease; }
+.water-layer { fill: rgba(33, 158, 188, 0.55); animation: waterShimmer 3s infinite ease-in-out; transition: fill 0.5s ease; }
+
+.theme-kashmir .peak-back { fill: rgba(216, 108, 144, 0.55); }
+.theme-kashmir .peak-front { fill: rgba(255, 117, 143, 0.65); }
+.theme-kashmir .water-layer { fill: rgba(255, 143, 171, 0.48); }
+
+.theme-sikkim .peak-back { fill: rgba(95, 158, 160, 0.6); }
+.theme-sikkim .peak-front { fill: rgba(64, 145, 108, 0.65); }
+.theme-sikkim .water-layer { fill: rgba(116, 198, 157, 0.5); }
+
+.theme-manali .peak-back { fill: rgba(108, 145, 176, 0.7); }
+.theme-manali .peak-front { fill: rgba(58, 107, 126, 0.75); }
+.theme-manali .water-layer { fill: rgba(168, 218, 220, 0.6); }
+
+.theme-udaipur .peak-back { fill: rgba(214, 104, 83, 0.65); }
+.theme-udaipur .peak-snow { fill: rgba(255, 229, 180, 0.75); }
+.theme-udaipur .peak-front { fill: rgba(181, 72, 93, 0.7); }
+.theme-udaipur .water-layer { fill: rgba(255, 183, 3, 0.52); }
+
+.theme-goa .peak-back { fill: rgba(72, 202, 228, 0.45); }
+.theme-goa .peak-snow { fill: rgba(255, 255, 255, 0.35); }
+.theme-goa .peak-front { fill: rgba(244, 162, 97, 0.72); }
+.theme-goa .water-layer { fill: rgba(0, 180, 216, 0.62); }
+
+.theme-world .peak-back { fill: rgba(157, 78, 221, 0.55); }
+.theme-world .peak-front { fill: rgba(255, 75, 114, 0.6); }
+.theme-world .water-layer { fill: rgba(255, 143, 163, 0.55); }
+
+.scene-weather-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.w-drop {
+    position: absolute;
+    font-size: 1.05rem;
+    animation: dropFloat 3.6s infinite ease-in-out;
+}
+.w-drop.d1 { top: 20%; left: 16%; animation-delay: 0s; }
+.w-drop.d2 { top: 16%; left: 48%; animation-delay: 0.9s; }
+.w-drop.d3 { top: 24%; right: 16%; animation-delay: 1.8s; }
+.w-drop.d4 { bottom: 38%; left: 30%; animation-delay: 2.5s; }
+
+.scene-overlay-badge {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--pink-deep);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: clamp(0.74rem, 2.2vw, 0.84rem);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(255, 107, 139, 0.45);
+    margin-bottom: 5px;
+}
+
+.scene-caption {
+    position: relative;
+    z-index: 4;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-dark);
+    font-size: clamp(0.7rem, 2.1vw, 0.78rem);
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 5px 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Interactive Dream Places List */
+.places-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.card-item.active .place-card-item {
+    animation: staggerUp 0.4s cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+}
+.card-item.active .place-card-item:nth-child(1) { animation-delay: 0.04s; }
+.card-item.active .place-card-item:nth-child(2) { animation-delay: 0.08s; }
+.card-item.active .place-card-item:nth-child(3) { animation-delay: 0.12s; }
+.card-item.active .place-card-item:nth-child(4) { animation-delay: 0.16s; }
+.card-item.active .place-card-item:nth-child(5) { animation-delay: 0.20s; }
+.card-item.active .place-card-item:nth-child(6) { animation-delay: 0.24s; }
+.card-item.active .place-card-item:nth-child(7) { animation-delay: 0.28s; }
+
+.place-card-item {
+    width: 100%;
+    background: #FFF9FB;
+    border: 1.5px solid rgba(255, 143, 163, 0.35);
+    border-radius: 15px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    color: var(--text-dark);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.place-card-item.top-pick {
+    background: linear-gradient(135deg, #FFF5F8 0%, #FFE6F0 100%);
+    border: 2px solid #FF6B8B;
+}
+
+.place-card-item.chosen {
+    background: linear-gradient(135deg, #FFE8F0 0%, #FFD5E5 100%);
+    border-color: var(--pink-primary);
+    box-shadow: 0 5px 14px rgba(255, 75, 114, 0.2);
+}
+
+.place-card-item.chosen::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: shimmerSweep 3.2s infinite;
+    pointer-events: none;
+}
+
+.place-card-item:active {
+    transform: scale(0.97);
+}
+
+.place-rank-crown {
+    background: linear-gradient(135deg, #FF6B8B, #D81E5B);
+    color: #FFFFFF;
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.place-emoji {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.place-card-item.chosen .place-emoji {
+    animation: stickerJoyWiggle 1.9s infinite ease-in-out;
+}
+
+.place-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.place-info strong {
+    font-size: clamp(0.78rem, 2.3vw, 0.86rem);
+    color: var(--pink-deep);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.top-tag {
+    background: #FFFFFF;
+    color: var(--pink-primary);
+    border: 1px solid rgba(255, 75, 114, 0.35);
+    font-size: 0.62rem;
+    padding: 1px 6px;
+    border-radius: 8px;
+}
+
+.place-info span {
+    font-size: clamp(0.69rem, 2vw, 0.76rem);
+    color: var(--text-soft);
+    line-height: 1.3;
+}
+
+.travel-scene-stage.travel-scene-compact {
+    height: 82px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    justify-content: flex-end;
+}
+
+.travel-scene-stage.travel-scene-compact .scene-sun {
+    width: 24px;
+    height: 24px;
+    top: 8px;
+    right: 16px;
+}
+
+.travel-scene-stage.travel-scene-compact .scene-plane {
+    top: 12px;
+    font-size: 1.05rem;
+}
+
+/* Real-World 4K Place Video Showcase */
+.real-video-showcase {
+    width: 100%;
+    background: #FFF6F9;
+    border: 1.5px solid rgba(255, 107, 139, 0.42);
+    border-radius: 18px;
+    padding: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 8px 22px rgba(255, 75, 114, 0.14);
+}
+
+.video-now-playing-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: clamp(0.72rem, 2.2vw, 0.8rem);
+    font-weight: 700;
+    color: var(--pink-deep);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF4B72;
+    box-shadow: 0 0 8px #FF4B72;
+    animation: pulseGlow 1.4s infinite ease-in-out;
+    flex-shrink: 0;
+}
+
+.video-frame-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #1A0E15;
+    border: 1.5px solid rgba(255, 107, 139, 0.35);
+}
+
+.video-poster-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.place-video-iframe {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 2;
+    display: block;
+}
+
+.video-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+}
+
+.v-ctrl-btn {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid rgba(255, 107, 139, 0.38);
+    border-radius: 14px;
+    padding: 5px 6px;
+    font-size: clamp(0.66rem, 2vw, 0.74rem);
+    font-weight: 700;
+    color: var(--pink-deep);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.v-ctrl-btn:active {
+    transform: scale(0.94);
+    background: #FFE5EE;
+}
+
+.v-cinema-btn {
+    background: linear-gradient(135deg, #FF6B8B, #FF4B72);
+    color: #FFFFFF;
+    border-color: #FF4B72;
+}
+
+.v-yt-link {
+    background: #FFF0F5;
+    color: #D81E5B;
+}
+
+/* Cinema Video Modal */
+.cinema-modal-card {
+    max-width: 560px;
+}
+
+.cinema-video-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1A0E15;
+    border: 2px solid rgba(255, 107, 139, 0.45);
+    margin: 6px 0 8px;
+}
+
+.cinema-video-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.cinema-caption {
+    font-size: 0.84rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+.place-actions-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.place-watch-btn {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 75, 114, 0.4);
+    background: #FFFFFF;
+    color: var(--pink-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.place-watch-btn:active {
+    transform: scale(0.94);
+    background: #FF4B72;
+    color: #FFFFFF;
+}
+
+.place-card-item.active-playing {
+    box-shadow: 0 0 0 2.5px #FF4B72, 0 8px 20px rgba(255, 75, 114, 0.25);
+}
+
+.place-card-item.active-playing .place-watch-btn {
+    background: #FF4B72;
+    color: #FFFFFF;
+}
+
+.place-status {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: none;
+    background: #FFE5EE;
+    color: var(--pink-deep);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.place-card-item.chosen .place-status {
+    background: var(--pink-primary);
+    color: #FFFFFF;
+}
+
+.chosen-places-summary {
+    width: 100%;
+    background: #FFF2F7;
+    border: 1.5px dashed rgba(255, 75, 114, 0.45);
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: clamp(0.74rem, 2.2vw, 0.82rem);
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+.chosen-places-summary strong {
+    color: var(--pink-deep);
+}
+
+@keyframes cloudDrift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(380px); }
+}
+
+@keyframes planeGlide {
+    0% { transform: translateX(0) translateY(6px) rotate(-4deg); opacity: 0; }
+    15% { opacity: 1; }
+    50% { transform: translateX(185px) translateY(-10px) rotate(4deg); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(370px) translateY(-2px) rotate(-2deg); opacity: 0; }
+}
+
+@keyframes waterShimmer {
+    0%, 100% { transform: translateY(0); opacity: 0.85; }
+    50% { transform: translateY(2px); opacity: 1; }
+}
+
+@keyframes dropFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
+    50% { transform: translateY(8px) scale(1.15) rotate(10deg); opacity: 1; }
 }
 
 @media print {
