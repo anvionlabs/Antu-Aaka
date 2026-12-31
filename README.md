@@ -17,9 +17,13 @@ An interactive, responsive, animated 5-panel apology, sacred promises, live pand
 - **🎵 Zero-Dependency Offline Audio Synthesizer**: Built-in Web Audio API gentle kalimba lullaby and sound effects.
 - **📱 100% Mobile-Friendly**: Smooth touch swipe gestures, haptic feedback, fluid responsiveness with no clipping or cutoffs.
 
+## 🎆 Dedicated Shareable Pages
+- **Antu Aaka Card (`index.html`)**: Animated apology, sacred promises, live panda GIFs, and Instagram unblock card.
+- **Happy New Year 2027 Blessing for Shantu (`newyear-2027.html`)**: Standalone animated 4-page New Year 2027 blessing card featuring a twinkling starfield and interactive fireworks canvas, 7 tap-to-light golden blessings, sky-lantern prayer & fortune note drawer, printable 2027 Blessing Certificate, and WhatsApp sharing.
+
 ## 🚀 Running Locally
-Open `index.html` directly in any web browser, or start a local server:
+Open `index.html` (or `newyear-2027.html`) directly in any web browser, or start a local server:
 ```bash
 python -m http.server 8085
 ```
-Then visit `http://localhost:8085`.
+Then visit `http://localhost:8085` (or `http://localhost:8085/newyear-2027.html`).

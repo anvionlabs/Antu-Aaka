@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0F1435">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Happy New Year 2027 Blessing • For My Dear Friend Shantu ✨🎆</title>
+    <meta name="description" content="A heartfelt, animated Happy New Year 2027 blessing card crafted with warmth, prayers, and gratitude for my dear friend Shantu.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="newyear-2027.css">
+</head>
+<body>
+
+    <!-- Live Twinkling Stars & Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar">
+        <div class="logo-badge">
+            <span class="sparkle">🎆</span>
+            <span>2027 Blessing • For Shantu</span>
+            <span>✨</span>
+        </div>
+        <div class="nav-actions">
+            <button class="view-toggle-btn" id="viewModeBtn" title="Switch between story view and all blessing cards">
+                <span id="modeIcon">📑</span>
+                <span id="modeText">All Cards</span>
+            </button>
+            <button class="icon-btn" id="audioToggleBtn" title="Play / Mute New Year chimes">
+                🎵
+            </button>
+            <button class="icon-btn" id="letterModalBtn" title="Read personal New Year blessing letter">
+                💌
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         INTRO SCREEN: 2026 -> 2027 NEW YEAR OPENING
+         ========================================================================== -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-card">
+            <div class="intro-badge-top">✨ NEW YEAR'S BLESSING • 2027 ✨</div>
+
+            <!-- Animated Golden 2027 Emblem & Live Fireworks Sticker -->
+            <div class="intro-year-emblem" aria-hidden="true">
+                <div class="year-halo"></div>
+                <picture class="intro-sticker-wrap">
+                    <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_sparkles.gif" alt="" class="intro-corner-sparkle s-left">
+                </picture>
+                <picture class="intro-sticker-wrap">
+                    <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_sparkles.gif" alt="" class="intro-corner-sparkle s-right">
+                </picture>
+                <picture>
+                    <source srcset="assets/stickers/ny2027_fireworks.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_fireworks.gif" alt="Happy New Year 2027 animated sticker" class="intro-hero-sticker">
+                </picture>
+                <div class="year-transition">
+                    <span class="old-year">2026</span>
+                    <span class="year-arrow">➜</span>
+                    <span class="new-year-pill">2027 ✨</span>
+                </div>
+                <div class="intro-sparkles">
+                    <span class="sp s1">✨</span>
+                    <span class="sp s2">🎆</span>
+                    <span class="sp s3">🌟</span>
+                    <span class="sp s4">🥂</span>
+                </div>
+            </div>
+
+            <h1 class="intro-title">Happy New Year 2027!</h1>
+            <p class="intro-subtitle">
+                A Special Blessing Card For My Dear Friend <strong>Shantu</strong> 💛
+            </p>
+
+            <button class="open-blessing-btn" id="openBlessingBtn">
+                <span>🎆</span>
+                <span>Tap to Open Your 2027 Blessing</span>
+                <span>✨</span>
+            </button>
+
+            <p class="intro-note">Made with heartfelt prayers, respect & true friendship 🤝</p>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MAIN CONTENT AREA
+         ========================================================================== -->
+    <main class="main-wrapper">
+
+        <!-- Story Progress Bar & Quick Page Selector -->
+        <div class="story-header" id="storyHeader">
+            <div class="story-progress-bar">
+                <div class="progress-segment active" data-index="0" title="Page 1: Happy 2027"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="1" title="Page 2: 7 Blessings"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="2" title="Page 3: Friendship Prayer"><div class="fill"></div></div>
+                <div class="progress-segment" data-index="3" title="Page 4: Seal 2027"><div class="fill"></div></div>
+            </div>
+            <div class="story-meta-bar">
+                <span id="pageNavHint">Tap screen anytime for fireworks! 🎆</span>
+                <span class="story-counter" id="storyCounterText">Page 1 / 4</span>
+            </div>
+
+            <nav class="page-quick-nav" id="pageQuickNav" aria-label="Blessing card page selector">
+                <button class="page-nav-pill active" data-page="0">
+                    <span class="pill-num">1</span>
+                    <span class="pill-label">2027 🎆</span>
+                </button>
+                <button class="page-nav-pill" data-page="1">
+                    <span class="pill-num">2</span>
+                    <span class="pill-label">Blessings 🌟</span>
+                </button>
+                <button class="page-nav-pill" data-page="2">
+                    <span class="pill-num">3</span>
+                    <span class="pill-label">Prayer 💛</span>
+                </button>
+                <button class="page-nav-pill" data-page="3">
+                    <span class="pill-num">4</span>
+                    <span class="pill-label">Celebrate 🥂</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- STORY CAROUSEL VIEW -->
+        <div class="carousel-view" id="carouselView">
+            <div class="carousel-stage-wrapper">
+                <button class="nav-arrow-btn arrow-prev" id="prevCardBtn" title="Previous Card" aria-label="Previous Card" disabled>
+                    <span>‹</span>
+                </button>
+
+                <div class="carousel-stage" id="carouselStage">
+
+                    <!-- ================= PAGE 1 / 4: GRAND 2027 WELCOME FOR SHANTU ================= -->
+                    <article class="card-item card-1 active" data-card="1">
+                        <div class="card-page-badge">
+                            <span>🎆</span>
+                            <span>Page 1 of 4 • Happy New Year 2027</span>
+                        </div>
+
+                        <div class="card-hero-stage" id="heroStage1" title="Tap sticker for 2027 Fireworks!">
+                            <div class="hero-aura aura-gold"></div>
+                            <div class="orbit-ring"></div>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">✨</span>
+                                <span class="f-icon i2">🎆</span>
+                                <span class="f-icon i3">🌟</span>
+                                <span class="f-icon i4">🥂</span>
+                            </div>
+
+                            <!-- Live Animated 2027 Fireworks Sticker -->
+                            <picture class="hero-sticker-frame sticker-float-bounce">
+                                <source srcset="assets/stickers/ny2027_fireworks.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_fireworks.gif" alt="Happy New Year 2027 fireworks sticker" class="hero-animated-sticker">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>🎆 Tap sticker to launch fireworks!</span>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <picture class="gold-title-sticker">
+                                <source srcset="assets/stickers/gold_hny.webp" type="image/webp">
+                                <img src="assets/stickers/gold_hny.gif" alt="Happy New Year golden lettering">
+                            </picture>
+                            <h2 class="card-main-title">2027 Blessings For <span>Shantu</span>! 🌟</h2>
+
+                            <div class="blessing-highlight-box">
+                                <div class="box-ribbon">✨ A Fresh Chapter Begins ✨</div>
+                                <p class="blessing-lead">
+                                    May 2027 be the brightest, kindest, and most rewarding year of your life, my friend!
+                                </p>
+                                <p class="blessing-body">
+                                    As 2026 softly closes and <strong>2027</strong> opens its arms, I send you a heart full of genuine prayers. May every single sunrise bring fresh hope, every challenge turn into growth, and every dream you quietly carry find its way to reality.
+                                </p>
+                                <p class="blessing-quote">
+                                    "True friends are rare lights in this world—and Shantu, you deserve nothing less than pure peace, success, and endless smiles in 2027." 💛
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom-actions">
+                            <button class="btn-card-action gold-action-btn" id="btnFireworks1">
+                                <span>🎆 Launch 2027 Fireworks</span>
+                            </button>
+                            <button class="btn-card-action" id="btnOpenLetter1">
+                                <span>💌 Read Blessing Letter</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- ================= PAGE 2 / 4: 7 GOLDEN BLESSINGS FOR SHANTU ================= -->
+                    <article class="card-item card-2" data-card="2">
+                        <div class="card-page-badge">
+                            <span>🙏</span>
+                            <span>Page 2 of 4 • 7 Blessings For You</span>
+                        </div>
+
+                        <div class="card-hero-stage" id="heroStage2" title="Tap cheering panda sticker!">
+                            <div class="hero-aura aura-amber"></div>
+                            <div class="orbit-ring orbit-amber"></div>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">🕊️</span>
+                                <span class="f-icon i2">✨</span>
+                                <span class="f-icon i3">🌟</span>
+                                <span class="f-icon i4">🙏</span>
+                            </div>
+
+                            <!-- Live Animated Cheering Panda Sticker -->
+                            <picture class="hero-sticker-frame sticker-joy-wiggle">
+                                <source srcset="assets/stickers/bear_clap.webp" type="image/webp">
+                                <img src="assets/stickers/bear_clap.gif" alt="Cute panda cheering with blessings" class="hero-animated-sticker sticker-round-glow">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>🌟 Tap sticker or any blessing below!</span>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <h2 class="card-main-title">7 Wishes & Blessings For <span>Shantu</span> 🙏</h2>
+                            <p class="card-sub-intro">
+                                Tap every blessing card to claim it for your 2027:
+                            </p>
+
+                            <div class="blessings-list" id="blessingsList">
+                                <button class="blessing-pill-card lit" data-blessing="1" data-msg="Blessing 1: Deep inner peace in every season of 2027! 🕊️">
+                                    <span class="b-icon">🕊️</span>
+                                    <div class="b-info">
+                                        <strong>Peace & Calm Mind</strong>
+                                        <span>May every worry fade and quiet joy fill your heart.</span>
+                                    </div>
+                                    <span class="b-status">✨</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="2" data-msg="Blessing 2: Strong health, bright energy & restful nights! 💪">
+                                    <span class="b-icon">💪</span>
+                                    <div class="b-info">
+                                        <strong>Good Health & Strength</strong>
+                                        <span>May you stay healthy, energetic, and unstoppable daily.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="3" data-msg="Blessing 3: Huge wins, breakthroughs & career/study pride! 🚀">
+                                    <span class="b-icon">🚀</span>
+                                    <div class="b-info">
+                                        <strong>Big Success & Growth</strong>
+                                        <span>May all your hard work bloom into proud milestones.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="4" data-msg="Blessing 4: Genuine laughter & sweet surprises all year! 😊">
+                                    <span class="b-icon">😊</span>
+                                    <div class="b-info">
+                                        <strong>Endless Joy & Laughter</strong>
+                                        <span>May every month bring warm memories worth cherishing.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="5" data-msg="Blessing 5: Divine protection wherever life takes you! 🛡️">
+                                    <span class="b-icon">🛡️</span>
+                                    <div class="b-info">
+                                        <strong>Protection & Safe Paths</strong>
+                                        <span>May grace watch over you and your family always.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="6" data-msg="Blessing 6: Abundance, prosperity & lucky breaks! ✨">
+                                    <span class="b-icon">💰</span>
+                                    <div class="b-info">
+                                        <strong>Prosperity & Abundance</strong>
+                                        <span>May doors of opportunity open effortlessly for you.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+
+                                <button class="blessing-pill-card" data-blessing="7" data-msg="Blessing 7: Unbreakable friendship through all of 2027 & beyond! 🤝">
+                                    <span class="b-icon">🤝</span>
+                                    <div class="b-info">
+                                        <strong>Forever Friendship</strong>
+                                        <span>May our bond grow stronger, kinder, and closer in 2027.</span>
+                                    </div>
+                                    <span class="b-status">Tap</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom-actions">
+                            <button class="btn-card-action gold-action-btn" id="claimAllBlessingsBtn">
+                                <span>🌟 Claim All 7 Blessings</span>
+                                <span class="count-chip" id="blessingCountChip">1/7</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- ================= PAGE 3 / 4: HEARTFELT PRAYER & LUCKY FORTUNE ================= -->
+                    <article class="card-item card-3" data-card="3">
+                        <div class="card-page-badge">
+                            <span>💛</span>
+                            <span>Page 3 of 4 • Prayer & Friendship Note</span>
+                        </div>
+
+                        <div class="card-hero-stage" id="heroStage3" title="Tap for a shower of flowers!">
+                            <div class="hero-aura aura-rose"></div>
+                            <div class="orbit-ring orbit-rose"></div>
+                            <picture class="petals-rain-overlay">
+                                <source srcset="assets/stickers/ny2027_petals.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_petals.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">🌸</span>
+                                <span class="f-icon i2">🌺</span>
+                                <span class="f-icon i3">🌷</span>
+                                <span class="f-icon i4">✨</span>
+                            </div>
+
+                            <!-- Live Animated Shower of Flowers Sticker -->
+                            <picture class="hero-sticker-frame sticker-warm-sway">
+                                <source srcset="assets/stickers/ny2027_flower_shower.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_flower_shower.gif" alt="Cute animated shower of pink flowers" class="hero-animated-sticker sticker-round-glow">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>🌸 Tap sticker for a shower of flowers!</span>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <h2 class="card-main-title">A Quiet Prayer For You, <span>Shantu</span> 🏮</h2>
+
+                            <div class="prayer-card-box">
+                                <p>
+                                    Dear <strong>Shantu</strong>, thank you for being such a wonderful friend. Life moves fast and seasons change, but genuine friendship like yours is something I truly value and respect.
+                                </p>
+                                <p>
+                                    Whenever 2027 tests your patience or feels heavy, remember you always have a friend rooting for you with everything—someone you can talk to freely without hesitation, anytime.
+                                </p>
+                            </div>
+
+                            <!-- Interactive 2027 Blessing Fortune Box -->
+                            <div class="fortune-box">
+                                <div class="fortune-label">🔮 Shantu's 2027 Blessing Message</div>
+                                <p class="fortune-text" id="fortuneText">
+                                    "2027 holds an unexpected breakthrough that will make you smile from the heart!"
+                                </p>
+                                <button class="btn-fortune-draw" id="drawFortuneBtn">
+                                    <span>✨ Draw Another 2027 Blessing</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ================= PAGE 4 / 4: CELEBRATE & SEAL 2027 BLESSING ================= -->
+                    <article class="card-item card-4" data-card="4">
+                        <div class="card-page-badge">
+                            <span>🥂</span>
+                            <span>Page 4 of 4 • Cheers to 2027, Shantu!</span>
+                        </div>
+
+                        <div class="card-hero-stage" id="heroStage4" title="Tap dancing bears for party burst!">
+                            <div class="hero-aura aura-mint"></div>
+                            <div class="orbit-ring orbit-mint"></div>
+                            <picture class="corner-sticker corner-tl">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <picture class="corner-sticker corner-tr">
+                                <source srcset="assets/stickers/ny2027_sparkles.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_sparkles.gif" alt="" aria-hidden="true">
+                            </picture>
+                            <div class="floating-icons-layer">
+                                <span class="f-icon i1">🥂</span>
+                                <span class="f-icon i2">🎊</span>
+                                <span class="f-icon i3">🌟</span>
+                                <span class="f-icon i4">🏆</span>
+                            </div>
+
+                            <!-- Live Animated Dancing Bears Sticker -->
+                            <picture class="hero-sticker-frame sticker-dance-bounce">
+                                <source srcset="assets/stickers/ny2027_bears_dance.webp" type="image/webp">
+                                <img src="assets/stickers/ny2027_bears_dance.gif" alt="Cute animated bears dancing for 2027" class="hero-animated-sticker sticker-round-glow">
+                            </picture>
+
+                            <div class="tap-hint-pill">
+                                <span>💃 Tap dancing sticker to celebrate 2027!</span>
+                            </div>
+                        </div>
+
+                        <div class="card-text-content">
+                            <h2 class="card-main-title">Cheers To An Amazing <span>2027</span>! 🥂✨</h2>
+                            <p class="card-sub-intro">
+                                Wishing you health, courage, happiness, and memories you'll smile about for years to come, <strong>Shantu</strong>!
+                            </p>
+
+                            <!-- Live Animated Sticker Reaction Dock -->
+                            <div class="sticker-reaction-dock">
+                                <div class="dock-label">✨ Tap a Live Sticker For Extra Magic ✨</div>
+                                <div class="dock-stickers-row">
+                                    <button class="sticker-react-btn" data-sticker="ny2027_fireworks" data-msg="Boom! 2027 Happiness Explosion for Shantu! 🎆">
+                                        <picture><source srcset="assets/stickers/ny2027_fireworks.webp" type="image/webp"><img src="assets/stickers/ny2027_fireworks.gif" alt="2027 fireworks"></picture>
+                                        <span>2027!</span>
+                                    </button>
+                                    <button class="sticker-react-btn" data-sticker="bear_clap" data-msg="Cheering loudly for all your 2027 wins, Shantu! 👏">
+                                        <picture><source srcset="assets/stickers/bear_clap.webp" type="image/webp"><img src="assets/stickers/bear_clap.gif" alt="Clapping bear"></picture>
+                                        <span>Cheer</span>
+                                    </button>
+                                    <button class="sticker-react-btn" data-sticker="ny2027_flower_shower" data-msg="Showering fresh flowers & blessings on Shantu for 2027! 🌸🌺">
+                                        <picture><source srcset="assets/stickers/ny2027_flower_shower.webp" type="image/webp"><img src="assets/stickers/ny2027_flower_shower.gif" alt="Shower of flowers"></picture>
+                                        <span>Flowers</span>
+                                    </button>
+                                    <button class="sticker-react-btn" data-sticker="ny2027_bears_dance" data-msg="Happy 2027 celebration dance for Shantu! 💃">
+                                        <picture><source srcset="assets/stickers/ny2027_bears_dance.webp" type="image/webp"><img src="assets/stickers/ny2027_bears_dance.gif" alt="Dancing bears"></picture>
+                                        <span>Party</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="seal-2027-box">
+                                <button class="btn-accept-blessing" id="acceptBlessingBtn">
+                                    <span>🎆</span>
+                                    <span>Accept & Seal 2027 Blessings, Shantu! ✨</span>
+                                </button>
+                                <button class="btn-whatsapp-wish" id="sendWishReplyBtn">
+                                    <span>💬</span>
+                                    <span>Send New Year Reply on WhatsApp</span>
+                                </button>
+                                <button class="btn-cert-open" id="openCertBtn">
+                                    <span>📜</span>
+                                    <span>View 2027 Blessing Certificate</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div><!-- /.carousel-stage -->
+
+                <button class="nav-arrow-btn arrow-next" id="nextCardBtn" title="Next Card" aria-label="Next Card">
+                    <span>›</span>
+                </button>
+            </div><!-- /.carousel-stage-wrapper -->
+
+            <div class="carousel-bottom-bar">
+                <button class="action-pill-btn" id="shareCardBtn">
+                    <span>🔗</span>
+                    <span>Share With Shantu</span>
+                </button>
+                <div class="slide-hint-text">
+                    <span>👈 Swipe or tap arrows to view all 4 blessing cards 👉</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANORAMIC ALL 4 CARDS VIEW -->
+        <div class="panoramic-view" id="panoramicView">
+            <div class="panoramic-header-banner">
+                <h3>Happy New Year 2027 • Complete Blessing Deck for Shantu 🎆✨</h3>
+                <p>Scroll horizontally to view all blessing cards, or tap any card to open it</p>
+            </div>
+            <div class="panoramic-container" id="panoramicContainer">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==========================================================================
+         MODAL 1: 2027 CELEBRATION MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="celebrationModal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeCelebrationBtn">✕</button>
+            <div class="modal-sticker-hero">
+                <picture>
+                    <source srcset="assets/stickers/ny2027_flower_shower.webp" type="image/webp">
+                    <img src="assets/stickers/ny2027_flower_shower.gif" alt="Shower of flowers celebrating 2027" class="modal-animated-sticker">
+                </picture>
+            </div>
+            <h2 class="modal-title">2027 Blessings Sealed For Shantu!</h2>
+            <p class="modal-text">
+                May your <strong>2027</strong> shine brighter than every firework in the night sky, <strong>Shantu</strong>!<br><br>
+                Wishing you boundless happiness, strong health, proud achievements, and a year overflowing with blessings and true friendship. Happy New Year 2027! 🌟💛
+            </p>
+            <div class="modal-buttons">
+                <button class="btn-accept-blessing" id="viewCertFromCelebration">
+                    <span>📜</span>
+                    <span>View 2027 Blessing Certificate</span>
+                </button>
+                <button class="btn-whatsapp-wish" id="whatsappFromCelebration">
+                    <span>💬</span>
+                    <span>Share Joy on WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 2: 2027 BLESSING CERTIFICATE MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="certificateModal">
+        <div class="modal-card cert-modal-card">
+            <button class="modal-close-btn" id="closeCertBtn">✕</button>
+            <div class="certificate-frame" id="printableCertificate">
+                <div class="cert-header">✨ Happy New Year 2027 Blessing ✨</div>
+                <div class="cert-body">With heartfelt prayers, warm wishes, and true friendship, this blessing of joy, peace, health, and success is dedicated to</div>
+                <div class="cert-recipient">Shantu</div>
+                <div class="cert-body">
+                    for all 365 days of <strong>2027</strong> — may every sunrise bring hope, every step bring victory, and every moment bring a genuine smile!
+                </div>
+                <div class="cert-seal">🎆 🌟 🥂 💛</div>
+                <div class="cert-footer">Blessed for 2027 • From Your True Friend ✨</div>
+            </div>
+            <button class="btn-accept-blessing" id="printCertBtn">
+                <span>🖨️</span>
+                <span>Print / Save 2027 Certificate</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 3: PERSONAL NEW YEAR LETTER MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="letterModal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeLetterBtn">✕</button>
+            <h2 class="modal-title">A New Year Letter For Shantu 💌</h2>
+            <div class="letter-paper">
+                <p>Dear <strong>Shantu</strong>,</p>
+                <p>
+                    As we step into <strong>2027</strong>, I just wanted to take a moment to send you my warmest and sincerest blessings. Having a friend like you makes every year more meaningful and bright.
+                </p>
+                <p>
+                    My prayer for you in 2027 is simple: may you stay healthy and peaceful, may your hard work bring you everything your heart desires, and may sadness never linger near you.
+                </p>
+                <p>
+                    Whenever you need support, a laugh, or someone to listen—I'm always right here as your friend. Wishing you a magical, blessed <strong>Happy New Year 2027!</strong> 🎆🥂✨
+                </p>
+                <p class="letter-sign">Your Friend Always 💛</p>
+            </div>
+            <button class="btn-accept-blessing" id="copyLetterBtn">
+                <span>📋</span>
+                <span>Copy This Blessing Letter</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">
+        <span id="toastIcon">✨</span>
+        <span id="toastMsg">Happy New Year 2027!</span>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="newyear-2027.js"></script>
+</body>
+</html>
